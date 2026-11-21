@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>발표 대본 연습장</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a backstage desk. Script list on the left, the script in the middle as numbered parts,
+   a sticky time budget on the right. Rehearsal tools (prompter, cue cards, timer) sit one tab away. */
+:root {
+  --bg: #EDF0F5;
+  --surface: #FFFFFF;
+  --ink: #14213D;
+  --muted: #5C6A80;
+  --line: #D8DEE8;
+  --cell: #E3E8F0;
+  --accent: #F2A20C;
+  --accent-ink: #1B1405;
+  --accent-text: #A86400;
+  --ok: #1D8452;
+  --warn: #B86E00;
+  --over: #CF3426;
+  --shadow: 0 1px 2px rgba(20, 33, 61, .06), 0 10px 28px rgba(20, 33, 61, .07);
+  --font-display: "Black Han Sans", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+  --font-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1320; --surface: #171F31; --ink: #E7ECF4; --muted: #9AA7BC; --line: #29344B; --cell: #222C42;
+    --accent: #FFB52E; --accent-ink: #1B1405; --accent-text: #FFC45C; --ok: #4FCB8B; --warn: #F0B04A; --over: #FF7A6B;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px rgba(0, 0, 0, .3);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1320; --surface: #171F31; --ink: #E7ECF4; --muted: #9AA7BC; --line: #29344B; --cell: #222C42;
+  --accent: #FFB52E; --accent-ink: #1B1405; --accent-text: #FFC45C; --ok: #4FCB8B; --warn: #F0B04A; --over: #FF7A6B;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px rgba(0, 0, 0, .3);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 8px 14px; font-weight: 500; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; justify-content: center; }
+.btn:hover { border-color: var(--muted); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--ink); border-color: var(--ink); color: var(--bg); font-weight: 700; }
+.btn.spot { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.btn.small { padding: 4px 10px; font-size: 13px; border-radius: 8px; }
+.btn.ghost { background: transparent; }
+.btn.block { width: 100%; }
+.btn.danger { color: var(--over); }
+.btn.danger.armed { background: var(--over); border-color: var(--over); color: #fff; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+input.field, select.field, textarea.field { border: 1px solid var(--line); background: var(--bg); border-radius: 10px; padding: 7px 10px; width: 100%; min-width: 0; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+
+/* Shell */
+.app { display: grid; grid-template-columns: 290px minmax(0, 1fr); min-height: 100%; }
+.side { background: var(--surface); border-right: 1px solid var(--line); padding: 20px 16px; align-self: start; display: flex; flex-direction: column; gap: 12px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.brand { font-family: var(--font-display); font-size: 26px; line-height: 1.15; margin: 0 0 4px; letter-spacing: -0.01em; }
+.brand span { background: linear-gradient(transparent 58%, var(--accent) 58%, var(--accent) 92%, transparent 92%); padding: 0 2px; }
+.list { display: flex; flex-direction: column; gap: 6px; }
+.item { border: 1px solid transparent; background: transparent; border-radius: 12px; padding: 10px 12px; text-align: left; display: flex; flex-direction: column; gap: 4px; width: 100%; }
+.item:hover { background: var(--bg); }
+.item[aria-current="true"] { background: var(--bg); border-color: var(--line); box-shadow: inset 3px 0 0 var(--accent); }
+.item-t { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item-m { display: flex; gap: 6px; align-items: center; font-size: 12.5px; color: var(--muted); flex-wrap: wrap; }
+.dday { font-family: var(--font-mono); font-size: 11px; border-radius: 4px; padding: 0 5px; background: var(--ink); color: var(--bg); }
+.dday.soon { background: var(--over); color: #fff; }
+.dday.past { background: var(--cell); color: var(--muted); }
+.mini { height: 4px; border-radius: 3px; background: var(--cell); overflow: hidden; }
+.mini i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+.mini i.over { background: var(--over); }
+.side-foot { margin-top: auto; display: flex; gap: 6px; flex-wrap: wrap; padding-top: 8px; border-top: 1px solid var(--line); }
+.main { padding: 24px 28px 72px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.back { display: none; }
+.note { font-size: 13px; color: var(--muted); border-left: 3px solid var(--warn); padding: 4px 10px; background: var(--surface); border-radius: 0 6px 6px 0; margin: 0; }
+
+@media (max-width: 860px) {
+  .app { grid-template-columns: 1fr; }
+  .side { position: static; height: auto; border-right: 0; min-height: 100vh; }
+  .app.has-cur .side { display: none; }
+  .app:not(.has-cur) .main { display: none; }
+  .back { display: inline-flex; }
+  .main { padding: 16px 16px 64px; }
+}
+
+/* Script header */
+.head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.title-in { flex: 1 1 280px; min-width: 0; font-family: var(--font-display); font-size: 32px; line-height: 1.2; border: 0; border-bottom: 2px dashed transparent; background: transparent; padding: 2px 0; }
+.title-in:hover { border-bottom-color: var(--line); }
+.title-in:focus { outline: none; border-bottom-color: var(--accent); }
+.head-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.meta label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; font-weight: 700; color: var(--muted); min-width: 0; }
+.meta .wide { grid-column: span 2; }
+.limit-in { display: flex; gap: 4px; align-items: center; }
+.limit-in input { text-align: center; }
+@media (max-width: 520px) { .meta .wide { grid-column: 1 / -1; } .title-in { font-size: 26px; } }
+
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.tab { border: 0; background: none; padding: 10px 14px; font-weight: 700; color: var(--muted); border-bottom: 3px solid transparent; white-space: nowrap; margin-bottom: -1px; }
+.tab:hover { color: var(--ink); }
+.tab[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.tab b { font-family: var(--font-mono); font-weight: 500; font-size: 12px; color: var(--muted); margin-left: 4px; }
+
+/* Script tab */
+.work { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 20px; align-items: start; }
+@media (max-width: 1120px) { .work { grid-template-columns: 1fr; } }
+.secs { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.legend-hint { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; }
+.legend-hint code { font-family: var(--font-mono); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; color: var(--ink); }
+.sec { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow); }
+.sec-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.num { width: 30px; height: 30px; border-radius: 9px; background: var(--ink); color: var(--bg); font-family: var(--font-mono); font-weight: 600; display: grid; place-items: center; flex: none; }
+.sec-title { flex: 1 1 140px; min-width: 0; border: 0; background: transparent; font-weight: 800; font-size: 17px; padding: 2px 0; border-bottom: 1px dashed transparent; }
+.sec-title:focus { outline: none; border-bottom-color: var(--accent); }
+.sec-who { width: auto; max-width: 140px; padding: 3px 8px; font-size: 13px; }
+.chip { font-family: var(--font-mono); font-size: 12px; border-radius: 6px; padding: 1px 8px; background: var(--cell); white-space: nowrap; }
+.sec-tools { display: flex; gap: 4px; }
+.sec-tools .btn { padding: 3px 8px; font-size: 13px; }
+.toolbar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.toolbar .btn { padding: 3px 10px; font-size: 13px; }
+.toolbar code { font-family: var(--font-mono); color: var(--accent-text); font-weight: 600; }
+textarea.text { width: 100%; min-height: 120px; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 16px; line-height: 1.8; resize: vertical; background: var(--bg); overflow: hidden; }
+textarea.text:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.note-in { font-size: 13.5px; }
+.add-sec { border: 2px dashed var(--line); background: transparent; border-radius: 16px; padding: 14px; font-weight: 700; color: var(--muted); }
+.add-sec:hover { border-color: var(--accent); color: var(--ink); }
+
+.panel { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 12px; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.box h3 { margin: 0; font-size: 13px; font-weight: 800; color: var(--muted); display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.big { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.big b { font-family: var(--font-mono); font-size: 40px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.big span { color: var(--muted); font-family: var(--font-mono); font-size: 14px; }
+.pill { font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 2px 10px; display: inline-flex; gap: 6px; align-items: center; }
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.pill.ok { color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, var(--surface)); }
+.pill.warn { color: var(--warn); background: color-mix(in srgb, var(--warn) 12%, var(--surface)); }
+.pill.over { color: var(--over); background: color-mix(in srgb, var(--over) 12%, var(--surface)); }
+.budget { position: relative; display: flex; gap: 2px; height: 14px; }
+.budget i { display: block; height: 100%; background: var(--accent); min-width: 2px; }
+.budget i:first-child { border-radius: 4px 0 0 4px; }
+.budget i:last-of-type { border-radius: 0 4px 4px 0; }
+.budget i.alt { background: color-mix(in srgb, var(--accent) 55%, var(--surface)); }
+.budget i.rest { background: var(--cell); }
+.budget em { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink); }
+.rows { display: flex; flex-direction: column; }
+.row-btn { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; align-items: baseline; border: 0; background: none; text-align: left; padding: 4px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
+.row-btn:last-child { border-bottom: 0; }
+.row-btn:hover .rb-t { color: var(--accent-text); }
+.rb-n { font-family: var(--font-mono); color: var(--muted); font-size: 12px; }
+.rb-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.issues { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; }
+.issues li { display: flex; gap: 8px; align-items: baseline; }
+.issues li::before { content: "!"; flex: none; width: 18px; height: 18px; border-radius: 50%; font-size: 11px; font-weight: 800; display: inline-grid; place-items: center; background: color-mix(in srgb, var(--warn) 18%, var(--surface)); color: var(--warn); }
+.issues li.good::before { content: "✓"; background: color-mix(in srgb, var(--ok) 18%, var(--surface)); color: var(--ok); }
+
+/* Marked text (cards, prompter) */
+.em { font-weight: 800; background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 50%, transparent) 62%); }
+.act { color: var(--muted); font-size: .82em; font-weight: 500; }
+.pause { color: var(--accent-text); font-weight: 800; margin: 0 .15em; }
+.marked p { margin: 0 0 .7em; }
+
+/* Cue cards */
+.cue-wrap { display: flex; flex-direction: column; gap: 12px; max-width: 860px; }
+.cue-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.cue { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 26px 30px; min-height: 360px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 14px; position: relative; overflow: hidden; }
+.cue::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--accent); }
+.cue-top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+.cue-top h2 { margin: 0; font-size: 24px; font-weight: 800; }
+.cue-text { font-size: 23px; line-height: 1.85; }
+.cue-note { margin-top: auto; font-size: 14px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 10px; }
+.dots { display: flex; gap: 5px; flex-wrap: wrap; }
+.dots button { width: 26px; height: 8px; border-radius: 4px; border: 0; background: var(--cell); padding: 0; }
+.dots button[aria-current="true"] { background: var(--accent); }
+
+/* Practice */
+.prac { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+@media (max-width: 1000px) { .prac { grid-template-columns: 1fr; } }
+.stage { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 22px 26px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow); }
+.clock-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.clock { font-family: var(--font-mono); font-weight: 600; font-size: clamp(56px, 9vw, 112px); line-height: .95; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+.clock.warn { color: var(--warn); }
+.clock.over { color: var(--over); }
+.remain { text-align: right; }
+.remain b { display: block; font-family: var(--font-mono); font-size: 26px; font-variant-numeric: tabular-nums; }
+.remain span { color: var(--muted); font-size: 13px; }
+.prog { height: 8px; border-radius: 4px; background: var(--cell); position: relative; overflow: hidden; }
+.prog i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); border-radius: 4px; }
+.prog i.over { background: var(--over); }
+.now { border-top: 1px dashed var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.now-h { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.now-h h2 { margin: 0; font-size: 20px; font-weight: 800; }
+.now-text { font-size: 19px; line-height: 1.8; max-height: 320px; overflow-y: auto; }
+.ctrls { display: flex; gap: 8px; flex-wrap: wrap; }
+.ctrls .btn { padding: 10px 18px; font-size: 15px; }
+.kbd { font-family: var(--font-mono); font-size: 11px; border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; opacity: .7; }
+.laps { display: flex; flex-direction: column; }
+.lap { display: grid; grid-template-columns: 22px 1fr auto auto; gap: 8px; align-items: baseline; padding: 5px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
+.lap:last-child { border-bottom: 0; }
+.lap.cur { font-weight: 800; }
+.lap .d { font-family: var(--font-mono); font-size: 12px; }
+.d.plus { color: var(--over); }
+.d.minus { color: var(--ok); }
+
+/* Q&A, checklist, records */
+.stack { display: flex; flex-direction: column; gap: 12px; max-width: 900px; }
+.drill { background: var(--ink); color: var(--bg); border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.drill h3 { margin: 0; font-size: 13px; opacity: .7; font-weight: 700; }
+.drill p { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.5; }
+.drill .ans { font-size: 16px; font-weight: 500; opacity: .85; white-space: pre-wrap; }
+.drill .btn { background: transparent; color: var(--bg); border-color: color-mix(in srgb, var(--bg) 40%, transparent); }
+.drill .btn.spot { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.qa { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: grid; grid-template-columns: 28px 1fr auto; gap: 8px 10px; align-items: start; }
+.qa .q-n { font-family: var(--font-display); font-size: 20px; color: var(--accent-text); line-height: 1.6; }
+.qa .fields { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.qa textarea { resize: vertical; line-height: 1.6; }
+.qa textarea.q { font-weight: 700; }
+.checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.checks li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; display: flex; gap: 10px; align-items: center; }
+.checks input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
+.checks input.field { border-color: transparent; background: transparent; padding: 4px 6px; }
+.checks input.field:focus { border-color: var(--line); background: var(--bg); }
+.checks li.done input.field { text-decoration: line-through; color: var(--muted); }
+.bars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(28px, 1fr); gap: 6px; align-items: end; height: 170px; position: relative; border-bottom: 1px solid var(--line); padding-top: 18px; }
+.bars div { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 3px; position: relative; z-index: 1; }
+.bars i { width: min(30px, 75%); background: var(--ink); border-radius: 4px 4px 0 0; display: block; }
+.bars i.over { background: var(--over); }
+.bars span { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); }
+.bars .lim { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--accent); z-index: 0; }
+.bars .lim b { position: absolute; right: 0; top: -18px; font-family: var(--font-mono); font-size: 11px; color: var(--accent-text); font-weight: 600; }
+.recs { display: flex; flex-direction: column; }
+.rec { display: grid; grid-template-columns: 1fr auto auto auto; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
+.rec:last-child { border-bottom: 0; }
+.rec .x { border: 0; background: none; color: var(--muted); }
+.rec .x:hover { color: var(--over); }
+
+/* Empty + dialogs */
+.empty { background: var(--surface); border: 1px dashed var(--muted); border-radius: 18px; padding: 32px 26px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; max-width: 760px; }
+.empty h2 { font-family: var(--font-display); font-weight: 400; font-size: 28px; margin: 0; }
+.empty p { margin: 0; color: var(--muted); }
+dialog { border: 1px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--ink); padding: 0; width: min(720px, calc(100vw - 24px)); max-height: calc(100vh - 24px); box-shadow: 0 24px 80px rgba(0, 0, 0, .3); }
+dialog::backdrop { background: rgba(10, 14, 24, .58); }
+.dlg { display: flex; flex-direction: column; gap: 14px; padding: 22px; }
+.dlg h2 { font-family: var(--font-display); font-weight: 400; font-size: 26px; margin: 0; }
+.tpls { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.tpl { border: 1px solid var(--line); background: var(--bg); border-radius: 14px; padding: 12px 14px; text-align: left; display: flex; flex-direction: column; gap: 4px; }
+.tpl:hover { border-color: var(--muted); }
+.tpl[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.tpl b { font-size: 15px; }
+.tpl span { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.tpl small { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent-text); }
+.dlg-foot { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 12px; }
+.err { color: var(--over); font-size: 13px; margin: 0; }
+.err:empty { display: none; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 8px 16px; border-radius: 10px; font-size: 14px; max-width: calc(100vw - 32px); z-index: 80; }
+
+/* Prompter: one committed dark stage, regardless of theme */
+.prompter { position: fixed; inset: 0; z-index: 60; background: #090C13; color: #F2EFE6; display: flex; flex-direction: column; color-scheme: dark; }
+.p-scroll { flex: 1; overflow-y: auto; scrollbar-width: none; position: relative; }
+.p-scroll::-webkit-scrollbar { display: none; }
+.p-content { max-width: 1040px; margin: 0 auto; padding: 36vh 6vw 72vh; font-size: var(--pf, 44px); line-height: 1.55; font-weight: 500; }
+.p-content.mirror { transform: scaleX(-1); }
+.p-content p { margin: 0 0 .6em; }
+.p-sec { font-family: var(--font-mono); font-size: .42em; color: #FFB52E; letter-spacing: .04em; margin: 1.4em 0 .5em; text-transform: none; }
+.p-content .em { color: #FFD47A; background: none; font-weight: 800; }
+.p-content .act { color: #8395B8; font-size: .55em; }
+.p-content .pause { color: #FFB52E; }
+.p-line { position: fixed; left: 0; right: 0; top: 36vh; height: calc(var(--pf, 44px) * 1.55); border-top: 1px solid rgba(255, 181, 46, .55); border-bottom: 1px solid rgba(255, 181, 46, .55); background: rgba(255, 181, 46, .06); pointer-events: none; }
+.p-line::before { content: "▶"; position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: #FFB52E; font-size: 18px; }
+.p-bar { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: #121828; border-top: 1px solid #222B40; }
+.p-bar .btn { background: #1B2336; border-color: #2B3550; color: #F2EFE6; }
+.p-bar .btn.spot { background: #FFB52E; border-color: #FFB52E; color: #1B1405; }
+.p-bar .btn[aria-pressed="true"] { border-color: #FFB52E; color: #FFB52E; }
+.p-bar .mono { color: #C8D0E0; min-width: 64px; text-align: center; }
+.p-bar select { background: #1B2336; border: 1px solid #2B3550; border-radius: 8px; padding: 4px 8px; color: #F2EFE6; }
+.p-sep { width: 1px; height: 24px; background: #2B3550; }
+
+@media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" id="side" aria-label="대본 목록">
+    <h1 class="brand">발표 <span>대본</span> 연습장</h1>
+    <button class="btn primary block" id="new" type="button">+ 새 대본</button>
+    <input class="field" type="search" id="q" placeholder="대본 찾기" aria-label="대본 찾기">
+    <nav class="list" id="list"></nav>
+    <div class="side-foot">
+      <button class="btn small ghost" id="backup" type="button">백업 · 가져오기</button>
+    </div>
+  </aside>
+  <main class="main" id="main" aria-live="polite"></main>
+</div>
+
+<dialog id="dlg-new" aria-labelledby="new-title">
+  <div class="dlg">
+    <h2 id="new-title">새 대본</h2>
+    <label class="small" for="new-name" style="font-weight:700">대본 제목</label>
+    <input class="field" id="new-name" maxlength="80" autocomplete="off" placeholder="예: 기후 변화와 우리 학교 (비워 두면 틀 이름으로 만듭니다)">
+    <span class="small" style="font-weight:700">어떤 발표인가요?</span>
+    <div class="tpls" id="tpls"></div>
+    <div class="dlg-foot">
+      <button class="btn" type="button" data-close="dlg-new">취소</button>
+      <button class="btn primary" type="button" id="new-go">만들기</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlg-backup" aria-labelledby="bk-title">
+  <div class="dlg">
+    <h2 id="bk-title">백업 · 가져오기</h2>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" type="button" id="bk-copy">모든 대본 JSON 복사</button>
+    </div>
+    <label class="small" for="bk-in" style="font-weight:700">JSON 백업에서 가져오기</label>
+    <textarea class="field" id="bk-in" rows="6" placeholder="복사해 둔 JSON을 붙여넣으세요"></textarea>
+    <span class="small muted">같은 대본은 덮어쓰고, 없는 대본은 새로 추가합니다.</span>
+    <p class="err" id="bk-err" role="alert"></p>
+    <div class="dlg-foot">
+      <button class="btn" type="button" data-close="dlg-backup">닫기</button>
+      <button class="btn primary" type="button" id="bk-go">가져오기</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="prompter" id="prompter" hidden role="dialog" aria-label="프롬프터"></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- constants ---------- */
+  var KINDS = ["발표", "영어 발표", "토론", "모둠 발표", "독서 발표", "기타"];
+  var PACES = [{ v: 0.85, l: "천천히" }, { v: 1, l: "보통" }, { v: 1.15, l: "빠르게" }];
+  var KO_CPS = 5.5;   // Korean syllables per second at a normal presenting pace (~330/min)
+  var EN_WPS = 2.4;   // English words per second (~145 wpm)
+  var LS_KEY = "script-studio.v1";
+  var DAY = 86400000;
+  var FILLERS = {
+    ko: ["음", "어", "그", "막", "약간", "진짜", "되게", "뭔가", "그니까", "솔직히", "아무튼"],
+    en: ["um", "uh", "like", "basically", "actually", "literally", "you know"]
+  };
+  var DEFAULT_CHECK = ["대본 최종본 저장", "발표 자료(PPT) 최종본을 USB와 클라우드에 저장", "제한 시간 안에 끝나는지 리허설 2번", "출처 슬라이드 넣기", "예상 질문 답변 준비", "준비물·복장 확인"];
+  var TEMPLATES = [
+    { id: "basic", name: "기본 발표", desc: "서론, 본론 둘, 결론. 대부분의 발표 수행평가", kind: "발표", limit: 300, lang: "ko",
+      secs: [["서론", "인사와 주제 소개. 왜 이 주제를 골랐는지, 청중이 궁금해할 질문이나 놀라운 사실로 시작해 보세요."],
+        ["본론 1", "첫 번째 핵심 내용과 근거(자료, 통계, 사례)."],
+        ["본론 2", "두 번째 핵심 내용. '또 하나 중요한 점은'처럼 앞 내용과 이어지는 말로 시작하면 자연스럽습니다."],
+        ["결론", "핵심을 한 문장으로 요약하고, 느낀 점이나 제안을 말한 뒤 인사로 마무리합니다."]] },
+    { id: "en", name: "영어 발표", desc: "Opening · Body · Closing. 영어 스피치, 영어 수행평가", kind: "영어 발표", limit: 180, lang: "en",
+      secs: [["Opening", "Greet the audience and introduce your topic. Start with a question or a surprising fact."],
+        ["Body 1", "Your first main point, with an example or evidence."],
+        ["Body 2", "Your second main point. Use a linking phrase like 'Another reason is…'."],
+        ["Closing", "Sum up in one sentence and thank the audience."]],
+      check: ["어려운 단어 발음 확인", "대본 없이 첫 문장 외우기"] },
+    { id: "debate", name: "토론", desc: "입론 · 반론 · 재반론 · 최종 변론", kind: "토론", limit: 360, lang: "ko",
+      secs: [["입론", "우리 측 주장과 근거 2~3개를 순서대로 말합니다."],
+        ["반론", "상대 측 주장에서 근거가 약한 부분을 짚고 반박합니다."],
+        ["재반론", "상대의 반론에 다시 답합니다. 미리 예상 반론을 적어 두세요."],
+        ["최종 변론", "핵심 쟁점을 정리하고 우리 측이 옳은 이유를 한 번 더 강조합니다."]],
+      check: ["상대 측 예상 주장 3개 정리", "근거 자료 출처 메모"] },
+    { id: "group", name: "모둠 발표", desc: "파트마다 발표자를 나눠서 각자 시간 확인", kind: "모둠 발표", limit: 480, lang: "ko",
+      speakers: ["모둠원 1", "모둠원 2", "모둠원 3", "모둠원 4"],
+      secs: [["도입", "주제와 모둠원을 소개하고 발표 순서를 안내합니다.", 0],
+        ["조사 내용", "조사한 사실과 자료를 정리해서 전달합니다.", 1],
+        ["분석", "자료에서 알 수 있는 점, 원인과 결과를 설명합니다.", 2],
+        ["정리 · 결론", "핵심 요약과 제안, 질문 받기 안내.", 3]],
+      check: ["파트 넘길 때 할 말 정하기", "전체 리허설 함께 1번"] },
+    { id: "book", name: "독서 발표", desc: "책 소개 · 줄거리 · 인상 깊은 장면 · 느낀 점", kind: "독서 발표", limit: 240, lang: "ko",
+      secs: [["책 소개", "제목, 지은이, 이 책을 고른 이유."],
+        ["줄거리", "결말을 다 말하지 말고 핵심 흐름만."],
+        ["인상 깊은 장면", "문장 하나를 인용하고 왜 기억에 남았는지."],
+        ["느낀 점 · 추천", "읽고 달라진 생각, 누구에게 추천하고 싶은지."]] },
+    { id: "blank", name: "빈 대본", desc: "파트 하나로 시작해서 자유롭게", kind: "기타", limit: 300, lang: "ko", secs: [["내용", ""]] },
+    { id: "example", name: "예시 대본 보기", desc: "기후 변화 발표 예시. 기능을 둘러보기 좋습니다", kind: "발표", limit: 300, lang: "ko", secs: [] }
+  ];
+
+  /* ---------- state ---------- */
+  var scripts = [];
+  var loaded = false;
+  var curId = null;
+  var tab = "script";
+  var query = "";
+  var who = "";           // speaker filter for cue cards and prompter
+  var cardIdx = {};
+  var store = null;
+  var dirty = {}, writing = {}, again = {}, timers = {};
+  var secChips = {};
+  var pracTimer = null;
+  var prac = null;
+  var chosenTpl = "basic";
+
+  var $ = function (id) { return document.getElementById(id); };
+  function h(tag, attrs) {
+    var el = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k];
+      if (v == null || v === false) return;
+      if (k === "text") el.textContent = v;
+      else if (k === "class") el.className = v;
+      else if (k === "value") el.value = v;
+      else if (k.slice(0, 2) === "on") el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? "" : v);
+    });
+    for (var i = 2; i < arguments.length; i++) {
+      var c = arguments[i];
+      if (c == null || c === false) continue;
+      el.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+    }
+    return el;
+  }
+  var toastT = null;
+  function toast(msg) { var t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 3000); }
+  function openDlg(id) { var d = $(id); if (d.open) return; if (d.showModal) d.showModal(); else d.setAttribute("open", ""); }
+  function closeDlg(id) { var d = $(id); if (d.close) d.close(); else d.removeAttribute("open"); }
+  function uid(p) { return (p || "s") + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function copyText(text, ok) {
+    var fail = function () { toast("복사하지 못했습니다. 직접 선택해서 복사해 주세요."); };
+    try { navigator.clipboard.writeText(text).then(function () { toast(ok); }, fail); } catch (e) { fail(); }
+  }
+  function fmt(sec) {
+    sec = Math.round(sec || 0);
+    var neg = sec < 0; sec = Math.abs(sec);
+    return (neg ? "-" : "") + Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+  }
+  function fmtMs(ms) { return fmt(Math.floor(ms / 1000)); }
+  function dstr(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function dday(date) {
+    if (!date) return null;
+    var t = new Date(); t.setHours(12, 0, 0, 0);
+    var n = Math.round((new Date(date + "T12:00:00") - t) / DAY);
+    return { n: n, label: n > 0 ? "D-" + n : n === 0 ? "D-DAY" : "D+" + (-n) };
+  }
+  function cur() { return scripts.find(function (s) { return s.id === curId; }) || null; }
+  function isTyping(t) { return t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable); }
+
+  /* ---------- text model ---------- */
+  var RE_LONG = /(^|\s)\/\/(?=\s|$)/gm;
+  var RE_SHORT = /(^|\s)\/(?=\s|$)/gm;
+  function plain(text) {
+    return String(text || "")
+      .replace(/\[[^\]\n]*\]/g, " ")
+      .replace(/\*([^*\n]+)\*/g, "$1")
+      .replace(/(^|\s)\/\/?(?=\s|$)/gm, "$1")
+      .replace(/[ \t]+/g, " ").trim();
+  }
+  function countOf(re, text) { var m = String(text || "").match(re); return m ? m.length : 0; }
+  function measure(text, lang) {
+    var p = plain(text);
+    if (lang === "en") return { units: p ? p.split(/\s+/).filter(Boolean).length : 0, unit: "단어" };
+    return { units: p.replace(/\s/g, "").length, unit: "자" };
+  }
+  function est(text, s) {
+    var m = measure(text, s.lang);
+    var talk = s.lang === "en" ? m.units / EN_WPS : m.units / KO_CPS;
+    var pauses = countOf(RE_LONG, text) * 1.0 + countOf(RE_SHORT, text) * 0.5;
+    return (talk + pauses) / (s.pace || 1);
+  }
+  function total(s) { return s.sections.reduce(function (a, x) { return a + est(x.text, s); }, 0); }
+  function sentences(p) { return p.replace(/([.!?。])\s+/g, "$1\n").split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean); }
+
+  function renderMarked(text, el) {
+    var lines = String(text || "").split(/\n/);
+    var para = null;
+    lines.forEach(function (line) {
+      if (!line.trim()) { para = null; return; }
+      if (!para) { para = h("p"); el.appendChild(para); } else para.appendChild(h("br"));
+      var re = /\*([^*\n]+)\*|\[([^\]\n]+)\]|(^|\s)(\/\/?)(?=\s|$)/g, last = 0, m;
+      while ((m = re.exec(line))) {
+        if (m.index > last) para.appendChild(document.createTextNode(line.slice(last, m.index)));
+        if (m[1] != null) para.appendChild(h("span", { class: "em", text: m[1] }));
+        else if (m[2] != null) para.appendChild(h("span", { class: "act", text: "[" + m[2] + "]" }));
+        else {
+          if (m[3]) para.appendChild(document.createTextNode(m[3]));
+          para.appendChild(h("span", { class: "pause", title: m[4] === "//" ? "길게 쉬기" : "잠깐 쉬기", text: m[4] === "//" ? "‖" : "|" }));
+        }
+        last = re.lastIndex;
+        if (m[0] === "") re.lastIndex++;
+      }
+      if (last < line.length) para.appendChild(document.createTextNode(line.slice(last)));
+    });
+    if (!el.childNodes.length) el.appendChild(h("p", { class: "muted", text: "아직 내용이 없습니다." }));
+    return el;
+  }
+
+  function checks(s) {
+    var out = [], lim = s.limit || 0, t = total(s);
+    if (lim && t > lim) {
+      var cut = Math.ceil((t - lim) * (s.pace || 1) * (s.lang === "en" ? EN_WPS : KO_CPS));
+      out.push({ text: "제한 시간보다 " + fmt(t - lim) + " 깁니다. 약 " + cut + (s.lang === "en" ? "단어" : "자") + " 줄이면 맞습니다." });
+    }
+    var empty = s.sections.filter(function (x) { return !plain(x.text); });
+    if (empty.length) out.push({ text: empty.map(function (x) { return x.title || "제목 없는 파트"; }).join(", ") + " 파트가 비어 있습니다." });
+    var longLim = s.lang === "en" ? 28 : 70;
+    s.sections.forEach(function (x) {
+      var longs = sentences(plain(x.text)).filter(function (sen) { return s.lang === "en" ? sen.split(/\s+/).length > longLim : sen.replace(/\s/g, "").length > longLim; });
+      if (longs.length) out.push({ text: (x.title || "파트") + ": 긴 문장 " + longs.length + "개. 말할 때 숨이 찰 수 있으니 둘로 나눠 보세요." });
+    });
+    var words = {}, list = FILLERS[s.lang === "en" ? "en" : "ko"];
+    var all = s.sections.map(function (x) { return plain(x.text); }).join(" ").toLowerCase();
+    var toks = all.split(/[\s,.!?…~"'“”‘’()]+/).filter(Boolean);
+    list.forEach(function (f) {
+      var n = f.indexOf(" ") >= 0 ? (all.split(f).length - 1) : toks.filter(function (t) { return t === f; }).length;
+      if (n >= 2) words[f] = n;
+    });
+    var fk = Object.keys(words);
+    if (fk.length) out.push({ text: "입버릇 같은 말: " + fk.map(function (k) { return "'" + k + "' " + words[k] + "번"; }).join(", ") });
+    var pauses = s.sections.reduce(function (a, x) { return a + countOf(RE_LONG, x.text) + countOf(RE_SHORT, x.text); }, 0);
+    if (t > 40 && !pauses) out.push({ text: "쉼 표시(/)가 하나도 없습니다. 강조하기 전, 슬라이드 넘길 때 넣어 두면 덜 급해집니다." });
+    if (!s.qa.filter(function (x) { return x.q.trim(); }).length) out.push({ text: "예상 질문이 아직 없습니다. '질문 대비' 탭에서 2~3개 준비해 보세요." });
+    if (!out.length) out.push({ good: true, text: "눈에 띄는 문제가 없습니다." });
+    return out;
+  }
+
+  /* ---------- data ---------- */
+  function newSection(title, hint, speaker) { return { id: uid("p"), title: title || "", speaker: speaker || "", text: "", note: "", hint: hint || "" }; }
+  function normalize(r) {
+    var speakers = Array.isArray(r.speakers) ? r.speakers.map(String).map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 10) : [];
+    return {
+      id: String(r.id),
+      title: String(r.title || "제목 없는 대본"),
+      kind: KINDS.indexOf(r.kind) >= 0 ? r.kind : "발표",
+      subject: String(r.subject || ""),
+      date: /^\d{4}-\d{2}-\d{2}$/.test(String(r.date || "")) ? String(r.date) : "",
+      limit: Math.max(0, Math.min(7200, Math.round(Number(r.limit) || 0))),
+      lang: r.lang === "en" ? "en" : "ko",
+      pace: PACES.some(function (p) { return p.v === Number(r.pace); }) ? Number(r.pace) : 1,
+      speakers: speakers,
+      sections: (Array.isArray(r.sections) ? r.sections : []).filter(Boolean).map(function (x) {
+        return { id: String(x.id || uid("p")), title: String(x.title || ""), speaker: speakers.indexOf(String(x.speaker || "")) >= 0 ? String(x.speaker) : "", text: String(x.text || ""), note: String(x.note || ""), hint: String(x.hint || "") };
+      }),
+      qa: (Array.isArray(r.qa) ? r.qa : []).filter(Boolean).map(function (x) { return { q: String(x.q || ""), a: String(x.a || "") }; }),
+      checklist: (Array.isArray(r.checklist) ? r.checklist : []).filter(Boolean).map(function (x) { return { text: String(x.text || ""), done: !!x.done }; }),
+      rehearsals: (Array.isArray(r.rehearsals) ? r.rehearsals : []).filter(Boolean).slice(-30).map(function (x) {
+        return { at: Number(x.at) || 0, total: Number(x.total) || 0, limit: Number(x.limit) || 0, parts: (Array.isArray(x.parts) ? x.parts : []).map(function (p) { return { title: String(p.title || ""), sec: Number(p.sec) || 0 }; }) };
+      }),
+      example: !!r.example,
+      rev: String(r.rev || ""),
+      createdAt: Number(r.createdAt) || 0,
+      updatedAt: Number(r.updatedAt) || 0
+    };
+  }
+
+  function fromTemplate(tid, title) {
+    var t = TEMPLATES.find(function (x) { return x.id === tid; }) || TEMPLATES[0];
+    if (t.id === "example") return exampleScript(title);
+    var now = Date.now();
+    var speakers = (t.speakers || []).slice();
+    return normalize({
+      id: uid("s"), title: title || t.name + " 대본", kind: t.kind, limit: t.limit, lang: t.lang, pace: 1, speakers: speakers,
+      sections: t.secs.map(function (x) { return newSection(x[0], x[1], x[2] != null ? speakers[x[2]] : ""); }),
+      qa: [], checklist: DEFAULT_CHECK.concat(t.check || []).map(function (x) { return { text: x, done: false }; }),
+      rehearsals: [], createdAt: now, updatedAt: now
+    });
+  }
+  function exampleScript(title) {
+    var now = Date.now(), d = new Date(); d.setDate(d.getDate() + 6);
+    var secs = [
+      ["서론", "안녕하세요, / 오늘 *기후 변화와 우리 학교*에 대해 발표할 ○○○입니다. //\n여러분, 올여름 교실 에어컨을 몇 번이나 켰는지 기억나시나요? [청중 쪽을 보며 잠깐 멈춤] /\n오늘은 이 질문에서 출발해 보겠습니다.", "슬라이드 1 · 제목, 여름 교실 사진"],
+      ["본론 1 · 무엇이 달라졌나", "제가 조사한 자료를 보면 / 우리 지역의 여름은 예전보다 *더 길고 더 더워졌습니다*. // [슬라이드 넘김]\n그래프에서 보시는 것처럼 / 최근 10년의 평균이 그 이전보다 높습니다. /\n이건 하루 이틀의 날씨가 아니라 / 기후가 바뀌고 있다는 신호입니다.", "슬라이드 2 · 폭염 일수 그래프 (출처 표기)"],
+      ["본론 2 · 학교에서 할 수 있는 일", "그렇다면 우리 학교에서는 무엇을 할 수 있을까요? / 저는 세 가지를 제안합니다. //\n첫째, *빈 교실 전등과 냉방 끄기*. /\n둘째, 급식 잔반 줄이기. /\n셋째, 학교 안에 나무 그늘 늘리기입니다. [슬라이드 넘김]", "슬라이드 3 · 제안 세 가지 아이콘"],
+      ["결론", "정리하면, / 기후 변화는 먼 나라 이야기가 아니라 *우리 교실의 온도*입니다. //\n오늘 교실을 나설 때 / 불 하나 끄는 것부터 함께해 주세요. /\n들어 주셔서 감사합니다.", "슬라이드 4 · 감사합니다, 출처 목록"]
+    ];
+    return normalize({
+      id: uid("s"), title: title || "기후 변화와 우리 학교", kind: "발표", subject: "통합사회", date: dstr(d), limit: 90, lang: "ko", pace: 1, speakers: [],
+      sections: secs.map(function (x) { var p = newSection(x[0], ""); p.text = x[1]; p.note = x[2]; return p; }),
+      qa: [{ q: "전등 끄는 것만으로 정말 효과가 있나요?", a: "한 명이 하면 작지만 학교 전체가 하면 전기 사용량이 눈에 띄게 줄고, 이런 습관이 더 큰 정책 요구로 이어진다고 답한다." },
+        { q: "자료는 어디서 찾았나요?", a: "기상청 기후 자료와 교과서 자료를 참고했다고 출처를 말한다." }],
+      checklist: DEFAULT_CHECK.map(function (x, i) { return { text: x, done: i < 2 }; }),
+      rehearsals: [], example: true, createdAt: now, updatedAt: now
+    });
+  }
+
+  /* ---------- stores ---------- */
+  function localStore() {
+    var items = [];
+    try { items = JSON.parse(localStorage.getItem(LS_KEY) || "[]") || []; } catch (e) { items = []; }
+    if (!Array.isArray(items)) items = [];
+    function persist() { try { localStorage.setItem(LS_KEY, JSON.stringify(items)); } catch (e) { /* memory only */ } }
+    return {
+      local: true,
+      start: function () { onData(items); },
+      save: function (id, data) {
+        var i = items.findIndex(function (x) { return x.id === id; });
+        if (i >= 0) items[i] = data; else items.push(data);
+        persist();
+        return Promise.resolve();
+      },
+      remove: function (id) { items = items.filter(function (x) { return x.id !== id; }); persist(); return Promise.resolve(); }
+    };
+  }
+  function dbStore(db) {
+    var col = db.collection("scripts"), t = null;
+    return {
+      start: function () {
+        t = setTimeout(function () { setNote(loaded ? "저장소 응답이 늦어 지금 보이는 내용이 최신이 아닐 수 있습니다." : "저장소에 아직 연결되지 않았습니다. 잠시 뒤 자동으로 불러옵니다."); }, 10000);
+        col.onSnapshot(function (snap) {
+          if (!snap.metadata || !snap.metadata.fromCache) { clearTimeout(t); setNote(""); }
+          onData(snap.docs.map(function (d) { return Object.assign({}, d.data(), { id: d.id }); }));
+        }, function (err) {
+          clearTimeout(t); loaded = true;
+          setNote("저장소를 읽지 못했습니다" + (err && err.code ? " (" + err.code + ")" : "") + ". 페이지를 다시 열어 주세요.");
+          renderAll();
+        });
+      },
+      save: function (id, data) { var b = Object.assign({}, data); delete b.id; return col.doc(id).set(b); },
+      remove: function (id) { return col.doc(id).delete(); }
+    };
+  }
+  var noteMsg = "";
+  function setNote(m) { noteMsg = m || ""; var n = document.querySelector(".main > .note"); if (n) { n.textContent = noteMsg; n.hidden = !noteMsg; } }
+
+  function onData(rows) {
+    var first = !loaded;
+    loaded = true;
+    var incoming = rows.map(normalize), byId = {};
+    scripts.forEach(function (s) { byId[s.id] = s; });
+    var rebuild = false;
+    scripts = incoming.map(function (r) {
+      var mine = byId[r.id];
+      if (mine && (dirty[r.id] || mine.rev === r.rev)) return mine;
+      if (mine && r.id === curId) rebuild = true;
+      return r;
+    });
+    Object.keys(dirty).forEach(function (id) { if (dirty[id] && !scripts.some(function (s) { return s.id === id; }) && byId[id]) scripts.push(byId[id]); });
+    if (first) {
+      var last = null;
+      try { last = localStorage.getItem(LS_KEY + ".cur"); } catch (e) { /* ignore */ }
+      if (last && scripts.some(function (s) { return s.id === last; }) && window.innerWidth > 860) curId = last;
+    }
+    if (curId && !cur()) { curId = null; rebuild = true; }
+    if (first || rebuild) renderAll(); else { renderList(); if (tab === "script") updateStats(); }
+  }
+  function writeFail(err) {
+    var c = err && err.code;
+    if (c === "quota_exceeded") toast("저장 공간이 가득 찼습니다. 안 쓰는 대본을 지운 뒤 다시 시도해 주세요.");
+    else if (c === "invalid_argument") toast("이 화면에서는 수정 권한이 없거나 대본이 너무 길어 저장하지 못했습니다.");
+    else toast("저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
+  }
+  function save(s, now) {
+    s.updatedAt = Date.now();
+    s.rev = Math.random().toString(36).slice(2, 10);
+    dirty[s.id] = true;
+    clearTimeout(timers[s.id]);
+    if (now) flush(s.id); else timers[s.id] = setTimeout(function () { flush(s.id); }, 700);
+  }
+  function flush(id) {
+    clearTimeout(timers[id]);
+    var s = scripts.find(function (x) { return x.id === id; });
+    if (!s || !store) return;
+    if (writing[id]) { again[id] = true; return; }
+    writing[id] = true;
+    var body = clone(s);
+    store.save(id, body).then(function () {
+      writing[id] = false;
+      if (again[id]) { again[id] = false; flush(id); } else if (body.rev === s.rev) dirty[id] = false;
+    }, function (err) { writing[id] = false; writeFail(err); });
+  }
+  function flushAll() { Object.keys(timers).forEach(function (id) { if (dirty[id]) flush(id); }); }
+  document.addEventListener("visibilitychange", function () { if (document.hidden) flushAll(); });
+  window.addEventListener("pagehide", flushAll);
+
+  /* ---------- list ---------- */
+  function setCur(id) {
+    stopPractice(true);
+    curId = id;
+    try { if (id) localStorage.setItem(LS_KEY + ".cur", id); } catch (e) { /* ignore */ }
+    renderAll();
+    try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
+  }
+  function renderList() {
+    var el = $("list"); el.textContent = "";
+    var q = query.trim().toLowerCase();
+    var rows = scripts.filter(function (s) { return !q || (s.title + " " + s.subject + " " + s.kind).toLowerCase().indexOf(q) >= 0; })
+      .sort(function (a, b) {
+        var da = dday(a.date), db = dday(b.date);
+        var ra = da && da.n >= 0 ? da.n : 9999, rb = db && db.n >= 0 ? db.n : 9999;
+        return ra - rb || b.updatedAt - a.updatedAt;
+      });
+    if (!loaded) { el.appendChild(h("p", { class: "small muted", text: "불러오는 중…" })); return; }
+    if (!scripts.length) { el.appendChild(h("p", { class: "small muted", text: "아직 대본이 없습니다. '+ 새 대본'으로 시작하세요." })); return; }
+    if (!rows.length) { el.appendChild(h("p", { class: "small muted", text: "찾는 대본이 없습니다." })); return; }
+    rows.forEach(function (s) {
+      var t = total(s), d = dday(s.date), pct = s.limit ? Math.min(100, t / s.limit * 100) : 0;
+      el.appendChild(h("button", { class: "item", type: "button", "aria-current": String(s.id === curId), onclick: function () { setCur(s.id); } },
+        h("span", { class: "item-t", text: s.title }),
+        h("span", { class: "item-m" },
+          d ? h("span", { class: "dday" + (d.n < 0 ? " past" : d.n <= 3 ? " soon" : ""), text: d.label }) : null,
+          h("span", { text: [s.kind, s.subject].filter(Boolean).join(" · ") }),
+          h("span", { class: "mono", text: fmt(t) + (s.limit ? " / " + fmt(s.limit) : "") })),
+        s.limit ? h("span", { class: "mini" }, h("i", { class: t > s.limit ? "over" : "", style: "width:" + pct.toFixed(1) + "%" })) : null));
+    });
+  }
+
+  /* ---------- main ---------- */
+  function renderAll() {
+    $("app").classList.toggle("has-cur", !!curId);
+    renderList();
+    renderMain();
+  }
+  function emptyMain(root) {
+    root.appendChild(h("div", { class: "empty" },
+      h("h2", { text: scripts.length ? "왼쪽에서 대본을 고르세요" : "첫 발표 대본을 만들어 보세요" }),
+      h("p", { text: "파트별로 대본을 쓰면 발표 시간이 자동으로 계산됩니다. 다 쓰면 프롬프터, 큐카드, 타이머로 연습하고 예상 질문까지 준비할 수 있습니다." }),
+      h("div", { style: "display:flex;gap:8px;flex-wrap:wrap" },
+        h("button", { class: "btn primary", type: "button", text: "+ 새 대본", onclick: openNew }),
+        h("button", { class: "btn", type: "button", text: "예시 대본 보기", onclick: function () { createFrom("example", ""); } }))));
+  }
+  function renderMain() {
+    clearInterval(pracTimer); pracTimer = null;
+    secChips = {};
+    var root = $("main"); root.textContent = "";
+    root.appendChild(h("p", { class: "note", hidden: !noteMsg, text: noteMsg }));
+    if (!loaded) { root.appendChild(h("p", { class: "muted", text: "대본을 불러오는 중입니다…" })); return; }
+    var s = cur();
+    if (!s) { emptyMain(root); return; }
+
+    var title = h("input", { class: "title-in", value: s.title, maxlength: "80", "aria-label": "대본 제목", id: "title-in", autocomplete: "off" });
+    title.addEventListener("input", function () { s.title = title.value.trim() || "제목 없는 대본"; save(s); renderList(); });
+    var del = h("button", { class: "btn danger", type: "button", text: "삭제" });
+    del.addEventListener("click", function () {
+      if (!del.classList.contains("armed")) { del.classList.add("armed"); del.textContent = "한 번 더 누르면 삭제"; setTimeout(function () { del.classList.remove("armed"); del.textContent = "삭제"; }, 3000); return; }
+      var id = s.id;
+      scripts = scripts.filter(function (x) { return x.id !== id; });
+      dirty[id] = false; clearTimeout(timers[id]);
+      store.remove(id).then(function () { toast("대본을 삭제했습니다."); }, writeFail);
+      setCur(null);
+    });
+    root.appendChild(h("div", { class: "head" },
+      h("button", { class: "btn back", type: "button", text: "← 목록", onclick: function () { setCur(null); } }),
+      title,
+      h("div", { class: "head-actions" },
+        h("button", { class: "btn spot", type: "button", onclick: function () { openPrompter(s); } }, "▶ 프롬프터"),
+        h("button", { class: "btn", type: "button", text: "대본 복사", title: "대본 전체를 글로 복사합니다", onclick: function () { copyText(scriptText(s), "대본을 복사했습니다."); } }),
+        del)));
+    root.appendChild(metaBox(s));
+
+    var tabs = [["script", "대본"], ["cards", "큐카드"], ["practice", "타이머 연습"], ["qa", "질문 대비", s.qa.length], ["check", "체크리스트", s.checklist.length ? s.checklist.filter(function (c) { return c.done; }).length + "/" + s.checklist.length : ""], ["records", "연습 기록", s.rehearsals.length]];
+    var bar = h("nav", { class: "tabs", "aria-label": "대본 도구" });
+    tabs.forEach(function (t) {
+      bar.appendChild(h("button", { class: "tab", type: "button", "aria-pressed": String(tab === t[0]), onclick: function () { if (tab !== t[0]) { stopPractice(false); tab = t[0]; renderMain(); } } },
+        t[1], t[2] ? h("b", { text: String(t[2]) }) : null));
+    });
+    root.appendChild(bar);
+    var body = h("div");
+    root.appendChild(body);
+    if (tab === "cards") renderCards(body, s);
+    else if (tab === "practice") renderPractice(body, s);
+    else if (tab === "qa") renderQA(body, s);
+    else if (tab === "check") renderCheck(body, s);
+    else if (tab === "records") renderRecords(body, s);
+    else renderScript(body, s);
+  }
+
+  function metaBox(s) {
+    function field(label, ctrl, wide) { return h("label", { class: wide ? "wide" : null }, label, ctrl); }
+    var kind = h("select", { class: "field", id: "m-kind" });
+    KINDS.forEach(function (k) { kind.appendChild(h("option", { value: k, text: k })); });
+    kind.value = s.kind;
+    kind.addEventListener("change", function () { s.kind = kind.value; save(s); renderList(); });
+    var subj = h("input", { class: "field", id: "m-subj", value: s.subject, maxlength: "30", placeholder: "예: 영어, 통합사회", autocomplete: "off" });
+    subj.addEventListener("input", function () { s.subject = subj.value.trim(); save(s); renderList(); });
+    var date = h("input", { class: "field", id: "m-date", type: "date", value: s.date });
+    date.addEventListener("change", function () { s.date = date.value; save(s); renderList(); });
+    var mm = h("input", { class: "field mono", id: "m-min", type: "number", min: "0", max: "120", inputmode: "numeric", value: String(Math.floor(s.limit / 60)), "aria-label": "제한 시간 분" });
+    var ss = h("input", { class: "field mono", id: "m-sec", type: "number", min: "0", max: "59", step: "5", inputmode: "numeric", value: String(s.limit % 60), "aria-label": "제한 시간 초" });
+    function setLimit() { s.limit = Math.max(0, Math.min(7200, (parseInt(mm.value, 10) || 0) * 60 + Math.min(59, parseInt(ss.value, 10) || 0))); save(s); renderList(); if (tab === "script") updateStats(); }
+    mm.addEventListener("input", setLimit); ss.addEventListener("input", setLimit);
+    var lang = h("select", { class: "field", id: "m-lang" }, h("option", { value: "ko", text: "한국어" }), h("option", { value: "en", text: "영어" }));
+    lang.value = s.lang;
+    lang.addEventListener("change", function () { s.lang = lang.value; save(s); renderList(); if (tab === "script") updateStats(); });
+    var pace = h("select", { class: "field", id: "m-pace" });
+    PACES.forEach(function (p) { pace.appendChild(h("option", { value: String(p.v), text: p.l })); });
+    pace.value = String(s.pace);
+    pace.addEventListener("change", function () { s.pace = Number(pace.value); save(s); renderList(); if (tab === "script") updateStats(); });
+    var spk = h("input", { class: "field", id: "m-spk", value: s.speakers.join(", "), placeholder: "모둠 발표면 이름을 쉼표로: 지우, 민서", autocomplete: "off" });
+    spk.addEventListener("change", function () {
+      var seen = {};
+      s.speakers = spk.value.split(",").map(function (x) { return x.trim(); }).filter(function (x) { if (!x || seen[x]) return false; seen[x] = 1; return true; }).slice(0, 10);
+      s.sections.forEach(function (x) { if (s.speakers.indexOf(x.speaker) < 0) x.speaker = ""; });
+      if (s.speakers.indexOf(who) < 0) who = "";
+      save(s); renderMain();
+    });
+    return h("div", { class: "meta" },
+      field("종류", kind), field("과목", subj), field("발표 날짜", date),
+      field("제한 시간 (분 : 초)", h("span", { class: "limit-in" }, mm, ":", ss)),
+      field("언어", lang), field("말하기 속도", pace), field("발표자", spk, true));
+  }
+
+  /* ---------- script tab ---------- */
+  function autosize(ta) { ta.style.height = "auto"; ta.style.height = Math.max(120, ta.scrollHeight + 2) + "px"; }
+  function insertAt(ta, before, after, fallback) {
+    var st = ta.selectionStart, en = ta.selectionEnd, v = ta.value;
+    var sel = v.slice(st, en) || fallback;
+    ta.value = v.slice(0, st) + before + sel + after + v.slice(en);
+    ta.focus();
+    ta.setSelectionRange(st + before.length, st + before.length + sel.length);
+    ta.dispatchEvent(new Event("input"));
+  }
+  function renderScript(root, s) {
+    var secs = h("div", { class: "secs" });
+    secs.appendChild(h("p", { class: "legend-hint" },
+      h("span", null, h("code", { text: "/" }), " 잠깐 쉬기"), h("span", null, h("code", { text: "//" }), " 길게 쉬기"),
+      h("span", null, h("code", { text: "*강조*" }), " 힘주어 말하기"), h("span", null, h("code", { text: "[행동]" }), " 동작 메모 (시간에 안 들어감)")));
+    s.sections.forEach(function (x, i) { secs.appendChild(secCard(s, x, i)); });
+    secs.appendChild(h("button", { class: "add-sec", type: "button", text: "+ 파트 추가", onclick: function () {
+      s.sections.push(newSection("파트 " + (s.sections.length + 1), ""));
+      save(s); renderMain();
+      var tas = document.querySelectorAll(".sec .sec-title");
+      if (tas.length) { tas[tas.length - 1].focus(); tas[tas.length - 1].select(); }
+    } }));
+    var panel = h("aside", { class: "panel", id: "panel", "aria-label": "시간과 점검" });
+    root.appendChild(h("div", { class: "work" }, secs, panel));
+    updateStats();
+    Array.prototype.forEach.call(root.querySelectorAll("textarea.text"), autosize);
+  }
+  function secCard(s, x, i) {
+    var ttl = h("input", { class: "sec-title", value: x.title, maxlength: "40", placeholder: "파트 이름", "aria-label": (i + 1) + "번 파트 이름", id: "st-" + x.id, autocomplete: "off" });
+    ttl.addEventListener("input", function () { x.title = ttl.value; save(s); updateStats(); });
+    var whoSel = null;
+    if (s.speakers.length) {
+      whoSel = h("select", { class: "field sec-who", "aria-label": (i + 1) + "번 파트 발표자", id: "sw-" + x.id }, h("option", { value: "", text: "발표자 선택" }));
+      s.speakers.forEach(function (n) { whoSel.appendChild(h("option", { value: n, text: n })); });
+      whoSel.value = x.speaker;
+      whoSel.addEventListener("change", function () { x.speaker = whoSel.value; save(s); updateStats(); });
+    }
+    var chip = h("span", { class: "chip" });
+    secChips[x.id] = chip;
+    var ta = h("textarea", { class: "text", id: "tx-" + x.id, placeholder: x.hint || "여기에 말할 내용을 적으세요.", "aria-label": (x.title || "파트") + " 대본", spellcheck: "false" });
+    ta.value = x.text;
+    ta.addEventListener("input", function () { x.text = ta.value; autosize(ta); save(s); updateStats(); });
+    var note = h("input", { class: "field note-in", value: x.note, maxlength: "120", placeholder: "슬라이드 메모 (예: 슬라이드 3 · 그래프)", "aria-label": (x.title || "파트") + " 슬라이드 메모", id: "nt-" + x.id, autocomplete: "off" });
+    note.addEventListener("input", function () { x.note = note.value; save(s); });
+    function move(d) {
+      var j = i + d;
+      if (j < 0 || j >= s.sections.length) return;
+      var t = s.sections[i]; s.sections[i] = s.sections[j]; s.sections[j] = t;
+      save(s); renderMain();
+      var el = $("st-" + x.id); if (el) { el.focus(); el.scrollIntoView({ block: "center" }); }
+    }
+    var delBtn = h("button", { class: "btn", type: "button", text: "삭제", title: "이 파트 삭제", "aria-label": (x.title || "파트") + " 삭제" });
+    delBtn.addEventListener("click", function () {
+      if (plain(x.text) && !delBtn.classList.contains("armed")) { delBtn.classList.add("armed", "danger"); delBtn.textContent = "확인"; setTimeout(function () { delBtn.classList.remove("armed", "danger"); delBtn.textContent = "삭제"; }, 2500); return; }
+      s.sections.splice(i, 1); save(s); renderMain();
+    });
+    return h("section", { class: "sec", id: "sec-" + x.id },
+      h("div", { class: "sec-head" },
+        h("span", { class: "num", text: String(i + 1) }), ttl, whoSel, chip,
+        h("span", { class: "sec-tools" },
+          h("button", { class: "btn", type: "button", text: "↑", title: "위로", "aria-label": "위로 옮기기", disabled: i === 0, onclick: function () { move(-1); } }),
+          h("button", { class: "btn", type: "button", text: "↓", title: "아래로", "aria-label": "아래로 옮기기", disabled: i === s.sections.length - 1, onclick: function () { move(1); } }),
+          h("button", { class: "btn", type: "button", text: "복제", onclick: function () { var c = clone(x); c.id = uid("p"); c.title = (x.title || "파트") + " (복사)"; s.sections.splice(i + 1, 0, c); save(s); renderMain(); } }),
+          delBtn)),
+      h("div", { class: "toolbar" },
+        h("button", { class: "btn", type: "button", onclick: function () { insertAt(ta, " / ", "", ""); } }, h("code", { text: "/" }), "쉼"),
+        h("button", { class: "btn", type: "button", onclick: function () { insertAt(ta, " // ", "", ""); } }, h("code", { text: "//" }), "긴 쉼"),
+        h("button", { class: "btn", type: "button", onclick: function () { insertAt(ta, "*", "*", "강조할 말"); } }, h("code", { text: "*" }), "강조"),
+        h("button", { class: "btn", type: "button", onclick: function () { insertAt(ta, "[", "]", "슬라이드 넘김"); } }, h("code", { text: "[ ]" }), "동작 메모")),
+      ta, note);
+  }
+  var listT = null;
+  function updateStats() {
+    var s = cur(), panel = $("panel");
+    clearTimeout(listT); listT = setTimeout(renderList, 250);
+    if (!s || !panel) return;
+    var per = s.sections.map(function (x) { return est(x.text, s); });
+    var t = per.reduce(function (a, b) { return a + b; }, 0), lim = s.limit;
+    s.sections.forEach(function (x, i) {
+      var c = secChips[x.id];
+      if (c) { var m = measure(x.text, s.lang); c.textContent = "약 " + fmt(per[i]); c.title = m.units + m.unit + " · 예상 " + fmt(per[i]); }
+    });
+    panel.textContent = "";
+    var status = !lim ? null : t > lim ? h("span", { class: "pill over", text: fmt(t - lim) + " 초과" }) : t >= lim * 0.85 ? h("span", { class: "pill ok", text: "알맞음 · " + fmt(lim - t) + " 남음" }) : h("span", { class: "pill warn", text: fmt(lim - t) + " 남음" });
+    var base = Math.max(t, lim || t) || 1, bud = h("div", { class: "budget", role: "img", "aria-label": "파트별 예상 시간 막대" });
+    per.forEach(function (v, i) { bud.appendChild(h("i", { class: i % 2 ? "alt" : null, style: "width:" + (v / base * 100).toFixed(2) + "%", title: (s.sections[i].title || "파트") + " · " + fmt(v) })); });
+    if (lim && t < lim) bud.appendChild(h("i", { class: "rest", style: "flex:1", title: "남은 시간 " + fmt(lim - t) }));
+    if (lim && t > lim) bud.appendChild(h("em", { style: "left:" + (lim / base * 100).toFixed(2) + "%", title: "제한 시간 " + fmt(lim) }));
+    var m = s.sections.reduce(function (a, x) { return a + measure(x.text, s.lang).units; }, 0);
+    panel.appendChild(h("section", { class: "box" },
+      h("h3", null, "예상 발표 시간", h("span", { class: "mono", text: m.toLocaleString() + (s.lang === "en" ? "단어" : "자") })),
+      h("div", { class: "big" }, h("b", { text: fmt(t) }), lim ? h("span", { text: "/ " + fmt(lim) }) : h("span", { text: "제한 시간 없음" })),
+      status, bud,
+      h("span", { class: "small muted", text: (s.lang === "en" ? "1분에 약 " + Math.round(EN_WPS * 60 * s.pace) + "단어" : "1분에 약 " + Math.round(KO_CPS * 60 * s.pace) + "자") + ", 쉼 표시 포함 기준입니다. 실제 시간은 '타이머 연습'으로 재 보세요." })));
+    var rows = h("div", { class: "rows" });
+    s.sections.forEach(function (x, i) {
+      rows.appendChild(h("button", { class: "row-btn", type: "button", onclick: function () { var el = $("sec-" + x.id); if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); var ta = $("tx-" + x.id); if (ta) ta.focus({ preventScroll: true }); } } },
+        h("span", { class: "rb-n", text: String(i + 1) }),
+        h("span", { class: "rb-t", text: (x.title || "제목 없는 파트") + (x.speaker ? " · " + x.speaker : "") }),
+        h("span", { class: "mono small", text: fmt(per[i]) })));
+    });
+    panel.appendChild(h("section", { class: "box" }, h("h3", null, "파트", h("span", { text: s.sections.length + "개" })), rows));
+    if (s.speakers.length) {
+      var sp = h("div", { class: "rows" });
+      s.speakers.concat([""]).forEach(function (n) {
+        var v = 0, c = 0;
+        s.sections.forEach(function (x, i) { if (x.speaker === n) { v += per[i]; c++; } });
+        if (!n && !c) return;
+        sp.appendChild(h("div", { class: "row-btn", style: "cursor:default" }, h("span", { class: "rb-n", text: String(c) }), h("span", { class: "rb-t", text: n || "발표자 미정" }), h("span", { class: "mono small", text: fmt(v) })));
+      });
+      panel.appendChild(h("section", { class: "box" }, h("h3", null, "발표자별 시간"), sp));
+    }
+    var ul = h("ul", { class: "issues" });
+    checks(s).forEach(function (c) { ul.appendChild(h("li", { class: c.good ? "good" : null, text: c.text })); });
+    panel.appendChild(h("section", { class: "box" }, h("h3", null, "대본 점검"), ul));
+  }
+
+  function scriptText(s) {
+    var out = [s.title];
+    var meta = [s.kind, s.subject, s.date, s.limit ? "제한 " + fmt(s.limit) : "", "예상 " + fmt(total(s))].filter(Boolean).join(" · ");
+    out.push(meta, "");
+    s.sections.forEach(function (x, i) {
+      out.push("[" + (i + 1) + ". " + (x.title || "파트") + (x.speaker ? " — " + x.speaker : "") + "] 약 " + fmt(est(x.text, s)));
+      out.push(String(x.text || "").replace(/(^|\s)\/\/(?=\s|$)/gm, "$1(길게 쉼)").replace(/(^|\s)\/(?=\s|$)/gm, "$1(쉼)").replace(/\*([^*\n]+)\*/g, "【$1】"));
+      if (x.note) out.push("※ " + x.note);
+      out.push("");
+    });
+    if (s.qa.some(function (x) { return x.q.trim(); })) {
+      out.push("[예상 질문]");
+      s.qa.forEach(function (x, i) { if (x.q.trim()) out.push("Q" + (i + 1) + ". " + x.q, "A. " + (x.a || "")); });
+    }
+    return out.join("\n").trim();
+  }
+
+  /* ---------- speech ---------- */
+  function speak(text, s) {
+    var synth = window.speechSynthesis;
+    if (!synth || typeof SpeechSynthesisUtterance === "undefined") { toast("이 브라우저에서는 읽어 주기를 쓸 수 없습니다."); return; }
+    try {
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(plain(text));
+      u.lang = s.lang === "en" ? "en-US" : "ko-KR";
+      u.rate = s.pace || 1;
+      synth.speak(u);
+    } catch (e) { toast("읽어 주기를 시작하지 못했습니다."); }
+  }
+  function hush() { try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { /* ignore */ } }
+
+  /* ---------- cue cards ---------- */
+  function visibleParts(s) { return s.sections.map(function (x, i) { return { x: x, i: i }; }).filter(function (o) { return !who || o.x.speaker === who; }); }
+  function whoSelect(s, onchange) {
+    if (!s.speakers.length) return null;
+    var sel = h("select", { class: "field", style: "width:auto", id: "who-" + Math.random().toString(36).slice(2, 6), "aria-label": "발표자 거르기" }, h("option", { value: "", text: "모든 파트" }));
+    s.speakers.forEach(function (n) { sel.appendChild(h("option", { value: n, text: n + " 파트만" })); });
+    sel.value = who;
+    sel.addEventListener("change", function () { who = sel.value; onchange(); });
+    return sel;
+  }
+  function renderCards(root, s) {
+    var parts = visibleParts(s);
+    var idx = Math.min(cardIdx[s.id] || 0, Math.max(0, parts.length - 1));
+    cardIdx[s.id] = idx;
+    var wrap = h("div", { class: "cue-wrap" });
+    root.appendChild(wrap);
+    if (!parts.length) {
+      wrap.appendChild(h("div", { class: "empty" }, h("p", { text: who ? who + " 님이 맡은 파트가 없습니다. 대본 탭에서 파트마다 발표자를 정해 주세요." : "파트가 없습니다. 대본 탭에서 파트를 추가해 주세요." })));
+      var ws = whoSelect(s, function () { renderMain(); });
+      if (ws) wrap.appendChild(ws);
+      return;
+    }
+    var o = parts[idx], x = o.x;
+    function go(d) { hush(); cardIdx[s.id] = Math.max(0, Math.min(parts.length - 1, idx + d)); renderMain(); }
+    var dots = h("div", { class: "dots", "aria-label": "카드 위치" });
+    parts.forEach(function (p, j) { dots.appendChild(h("button", { type: "button", "aria-current": String(j === idx), "aria-label": (j + 1) + "번 카드", title: p.x.title, onclick: function () { hush(); cardIdx[s.id] = j; renderMain(); } })); });
+    wrap.appendChild(h("div", { class: "cue-bar" },
+      h("button", { class: "btn", type: "button", text: "← 이전", disabled: idx === 0, onclick: function () { go(-1); } }),
+      h("span", { class: "mono", text: (idx + 1) + " / " + parts.length }),
+      h("button", { class: "btn primary", type: "button", text: "다음 →", disabled: idx === parts.length - 1, onclick: function () { go(1); } }),
+      whoSelect(s, function () { cardIdx[s.id] = 0; renderMain(); }),
+      h("button", { class: "btn", type: "button", text: "🔊 읽어 주기", title: "이 카드를 소리 내어 읽어 줍니다", onclick: function () { speak(x.text, s); } }),
+      h("span", { class: "small muted", text: "키보드 ← → 로 넘깁니다" })));
+    var text = renderMarked(x.text, h("div", { class: "cue-text marked" }));
+    wrap.appendChild(h("article", { class: "cue" },
+      h("div", { class: "cue-top" },
+        h("h2", { text: (o.i + 1) + ". " + (x.title || "파트") }),
+        h("span", { class: "mono muted", text: (x.speaker ? x.speaker + " · " : "") + "약 " + fmt(est(x.text, s)) })),
+      text,
+      x.note ? h("p", { class: "cue-note", text: "슬라이드 · " + x.note }) : null));
+    wrap.appendChild(dots);
+  }
+
+  /* ---------- practice ---------- */
+  function stopPractice(reset) {
+    if (prac && prac.running) { prac.acc += performance.now() - prac.startAt; prac.running = false; }
+    if (reset) prac = null;
+    clearInterval(pracTimer); pracTimer = null;
+  }
+  function pracElapsed() { return prac ? prac.acc + (prac.running ? performance.now() - prac.startAt : 0) : 0; }
+  function renderPractice(root, s) {
+    if (!prac || prac.sid !== s.id) prac = { sid: s.id, running: false, startAt: 0, acc: 0, idx: 0, laps: [], done: false };
+    var per = s.sections.map(function (x) { return est(x.text, s); });
+    var clock = h("div", { class: "clock", "aria-live": "off", text: "0:00" });
+    var remainB = h("b"), remainS = h("span");
+    var progI = h("i");
+    var partT = h("span", { class: "mono" });
+    var nowH = h("h2"), nowText = h("div", { class: "now-text marked" });
+    var startBtn = h("button", { class: "btn spot", type: "button" });
+    var nextBtn = h("button", { class: "btn primary", type: "button" });
+    var laps = h("div", { class: "laps" });
+    var saveBtn = h("button", { class: "btn", type: "button", text: "기록 저장" });
+    var lastIdx = -1;
+
+    function lapRows() {
+      laps.textContent = "";
+      s.sections.forEach(function (x, i) {
+        var got = prac.laps[i], d = got != null ? got / 1000 - per[i] : null;
+        laps.appendChild(h("div", { class: "lap" + (i === prac.idx && !prac.done ? " cur" : "") },
+          h("span", { class: "rb-n", text: String(i + 1) }),
+          h("span", { class: "rb-t", text: (x.title || "파트") + (x.speaker ? " · " + x.speaker : "") }),
+          h("span", { class: "mono small", text: got != null ? fmtMs(got) : i === prac.idx && !prac.done ? "진행 중" : "—" }),
+          h("span", { class: "d" + (d == null ? "" : d > 3 ? " plus" : d < -3 ? " minus" : ""), text: d == null ? "목표 " + fmt(per[i]) : (d >= 0 ? "+" : "") + fmt(d) })));
+      });
+    }
+    function showPart() {
+      var x = s.sections[prac.idx];
+      nowText.textContent = "";
+      if (prac.done || !x) { nowH.textContent = "연습 끝"; nowText.appendChild(h("p", { text: "수고했어요. 기록을 저장하면 '연습 기록' 탭에서 지난 연습과 비교할 수 있습니다." })); }
+      else { nowH.textContent = (prac.idx + 1) + ". " + (x.title || "파트") + (x.speaker ? " · " + x.speaker : ""); renderMarked(x.text, nowText); }
+      lapRows();
+    }
+    function tick() {
+      var ms = pracElapsed(), sec = ms / 1000, lim = s.limit;
+      clock.textContent = fmtMs(ms);
+      clock.className = "clock" + (lim && sec > lim ? " over" : lim && lim - sec <= 30 ? " warn" : "");
+      if (lim) {
+        remainB.textContent = sec > lim ? "+" + fmt(sec - lim) : fmt(lim - sec);
+        remainS.textContent = sec > lim ? "제한 시간 초과" : "남은 시간 · 제한 " + fmt(lim);
+        progI.style.width = Math.min(100, sec / lim * 100).toFixed(1) + "%";
+        progI.className = sec > lim ? "over" : "";
+      } else { remainB.textContent = "—"; remainS.textContent = "제한 시간 없음"; progI.style.width = "0"; }
+      var partStart = prac.laps.reduce(function (a, b) { return a + (b || 0); }, 0);
+      var pms = prac.done ? 0 : ms - partStart, target = per[prac.idx] || 0;
+      partT.textContent = prac.done ? "" : "이 파트 " + fmtMs(pms) + " / 목표 " + fmt(target);
+      partT.style.color = !prac.done && pms / 1000 > target + 3 ? "var(--over)" : "";
+      startBtn.textContent = prac.running ? "❚❚ 잠깐 멈춤" : ms > 0 && !prac.done ? "▶ 이어서" : "▶ 시작";
+      startBtn.disabled = prac.done;
+      nextBtn.textContent = prac.idx >= s.sections.length - 1 ? "■ 끝내기" : "다음 파트 →";
+      nextBtn.disabled = prac.done || ms === 0;
+      saveBtn.disabled = !prac.laps.length;
+      if (lastIdx !== prac.idx + (prac.done ? 1000 : 0)) { lastIdx = prac.idx + (prac.done ? 1000 : 0); showPart(); }
+    }
+    startBtn.addEventListener("click", function () { pracToggle(); tick(); });
+    nextBtn.addEventListener("click", function () { pracNext(s); tick(); });
+    saveBtn.addEventListener("click", function () { pracSave(s); });
+    var reset = h("button", { class: "btn", type: "button", text: "처음부터", onclick: function () { prac = null; renderMain(); } });
+
+    if (!s.sections.length) { root.appendChild(h("div", { class: "empty" }, h("p", { text: "대본 탭에서 파트를 먼저 만들어 주세요." }))); return; }
+    root.appendChild(h("div", { class: "prac" },
+      h("section", { class: "stage", "aria-label": "연습 타이머" },
+        h("div", { class: "clock-row" }, clock, h("div", { class: "remain" }, remainB, remainS)),
+        h("div", { class: "prog" }, progI),
+        h("div", { class: "ctrls" }, startBtn, nextBtn, reset, saveBtn),
+        h("span", { class: "small muted" }, h("span", { class: "kbd", text: "Space" }), " 시작·멈춤   ", h("span", { class: "kbd", text: "→" }), " 다음 파트. 30초 남으면 주황색, 넘으면 빨간색으로 바뀝니다."),
+        h("div", { class: "now" }, h("div", { class: "now-h" }, nowH, partT), nowText)),
+      h("aside", { class: "box", "aria-label": "파트별 시간" }, h("h3", null, "파트별 시간", h("span", { text: "실제 · 목표와 차이" })), laps)));
+    tick();
+    pracTimer = setInterval(tick, 200);
+    renderPractice.tick = tick;
+  }
+  function pracToggle() {
+    if (!prac || prac.done) return;
+    if (prac.running) { prac.acc += performance.now() - prac.startAt; prac.running = false; }
+    else { prac.startAt = performance.now(); prac.running = true; }
+  }
+  function pracNext(s) {
+    if (!prac || prac.done) return;
+    var ms = pracElapsed();
+    if (!ms) return;
+    var used = prac.laps.reduce(function (a, b) { return a + (b || 0); }, 0);
+    prac.laps[prac.idx] = ms - used;
+    if (prac.idx >= s.sections.length - 1) { if (prac.running) pracToggle(); prac.done = true; }
+    else prac.idx++;
+  }
+  function pracSave(s) {
+    if (!prac || !prac.laps.length) return;
+    var ms = prac.done ? prac.laps.reduce(function (a, b) { return a + (b || 0); }, 0) : pracElapsed();
+    s.rehearsals.push({ at: Date.now(), total: Math.round(ms / 1000), limit: s.limit, parts: s.sections.map(function (x, i) { return { title: x.title, sec: prac.laps[i] != null ? Math.round(prac.laps[i] / 1000) : 0 }; }) });
+    if (s.rehearsals.length > 30) s.rehearsals = s.rehearsals.slice(-30);
+    save(s, true);
+    toast("연습 기록을 저장했습니다 · " + fmtMs(ms));
+    prac = null; renderMain();
+  }
+
+  /* ---------- Q&A ---------- */
+  var drill = { i: -1, show: false };
+  function renderQA(root, s) {
+    var stack = h("div", { class: "stack" });
+    root.appendChild(stack);
+    var ready = s.qa.filter(function (x) { return x.q.trim(); });
+    var d = h("section", { class: "drill", "aria-live": "polite" }, h("h3", { text: "질문 뽑기 연습" }));
+    if (!ready.length) d.appendChild(h("p", { class: "ans", text: "아래에 예상 질문을 적으면, 무작위로 하나씩 뽑아서 대답하는 연습을 할 수 있습니다." }));
+    else {
+      var q = ready[drill.i] || null;
+      d.appendChild(h("p", { text: q ? "Q. " + q.q : "버튼을 눌러 질문을 뽑아 보세요." }));
+      if (q && drill.show) d.appendChild(h("div", { class: "ans", text: q.a ? "A. " + q.a : "준비한 답이 없습니다." }));
+      d.appendChild(h("div", { class: "ctrls" },
+        h("button", { class: "btn spot", type: "button", text: q ? "다른 질문 뽑기" : "질문 뽑기", onclick: function () {
+          var n = ready.length, j = Math.floor(Math.random() * n);
+          if (n > 1 && j === drill.i) j = (j + 1) % n;
+          drill = { i: j, show: false }; renderMain();
+        } }),
+        q ? h("button", { class: "btn", type: "button", text: drill.show ? "답 숨기기" : "준비한 답 보기", onclick: function () { drill.show = !drill.show; renderMain(); } }) : null));
+    }
+    stack.appendChild(d);
+    s.qa.forEach(function (x, i) {
+      var qa = h("textarea", { class: "field q", rows: "2", id: "q-" + i, placeholder: "예상 질문", "aria-label": (i + 1) + "번 질문" }); qa.value = x.q;
+      var an = h("textarea", { class: "field", rows: "3", id: "a-" + i, placeholder: "대답할 내용 (핵심만 짧게)", "aria-label": (i + 1) + "번 답" }); an.value = x.a;
+      qa.addEventListener("input", function () { x.q = qa.value; save(s); });
+      an.addEventListener("input", function () { x.a = an.value; save(s); });
+      stack.appendChild(h("div", { class: "qa" }, h("span", { class: "q-n", text: "Q" + (i + 1) }), h("div", { class: "fields" }, qa, an),
+        h("button", { class: "btn small", type: "button", text: "빼기", "aria-label": (i + 1) + "번 질문 빼기", onclick: function () { s.qa.splice(i, 1); drill = { i: -1, show: false }; save(s); renderMain(); } })));
+    });
+    stack.appendChild(h("div", { class: "ctrls" },
+      h("button", { class: "btn primary", type: "button", text: "+ 질문 추가", onclick: function () { s.qa.push({ q: "", a: "" }); save(s); renderMain(); var el = $("q-" + (s.qa.length - 1)); if (el) el.focus(); } }),
+      s.qa.length ? h("button", { class: "btn", type: "button", text: "질문 목록 복사", onclick: function () { copyText(s.qa.filter(function (x) { return x.q.trim(); }).map(function (x, i) { return "Q" + (i + 1) + ". " + x.q + "\nA. " + x.a; }).join("\n\n"), "질문 목록을 복사했습니다."); } }) : null));
+    if (!s.qa.length) stack.appendChild(h("p", { class: "small muted", text: "선생님이나 친구가 물어볼 만한 것: 자료 출처, 용어 뜻, 반대 의견에 대한 생각, 더 조사하고 싶은 점." }));
+  }
+
+  /* ---------- checklist ---------- */
+  function renderCheck(root, s) {
+    var stack = h("div", { class: "stack" });
+    var done = s.checklist.filter(function (c) { return c.done; }).length;
+    stack.appendChild(h("div", { class: "box" }, h("h3", null, "발표 전 준비", h("span", { class: "mono", text: done + " / " + s.checklist.length })),
+      h("div", { class: "prog" }, h("i", { style: "width:" + (s.checklist.length ? done / s.checklist.length * 100 : 0).toFixed(1) + "%" }))));
+    var ul = h("ul", { class: "checks" });
+    s.checklist.forEach(function (c, i) {
+      var cb = h("input", { type: "checkbox", id: "ck-" + i, "aria-label": c.text || "항목" }); cb.checked = c.done;
+      var tx = h("input", { class: "field", id: "ct-" + i, value: c.text, maxlength: "100", "aria-label": (i + 1) + "번 준비 항목", autocomplete: "off" });
+      var li = h("li", { class: c.done ? "done" : null }, cb, tx,
+        h("button", { class: "btn small ghost", type: "button", text: "빼기", "aria-label": (c.text || "항목") + " 빼기", onclick: function () { s.checklist.splice(i, 1); save(s); renderMain(); } }));
+      cb.addEventListener("change", function () { c.done = cb.checked; li.classList.toggle("done", c.done); save(s); renderMain(); });
+      tx.addEventListener("input", function () { c.text = tx.value; save(s); });
+      ul.appendChild(li);
+    });
+    stack.appendChild(ul);
+    var add = h("input", { class: "field", id: "ck-new", maxlength: "100", placeholder: "새 준비 항목을 적고 Enter", autocomplete: "off" });
+    add.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" || e.isComposing) return;
+      e.preventDefault();
+      var v = add.value.trim(); if (!v) return;
+      s.checklist.push({ text: v, done: false }); save(s); renderMain();
+      var n = $("ck-new"); if (n) n.focus();
+    });
+    stack.appendChild(h("div", { class: "ctrls" }, add,
+      h("button", { class: "btn small", type: "button", text: "모두 해제", onclick: function () { s.checklist.forEach(function (c) { c.done = false; }); save(s); renderMain(); } })));
+    root.appendChild(stack);
+  }
+
+  /* ---------- records ---------- */
+  function renderRecords(root, s) {
+    var stack = h("div", { class: "stack" });
+    root.appendChild(stack);
+    var recs = s.rehearsals;
+    if (!recs.length) {
+      stack.appendChild(h("div", { class: "empty" }, h("h2", { text: "아직 연습 기록이 없습니다" }),
+        h("p", { text: "'타이머 연습'에서 파트마다 '다음 파트'를 누르며 연습하고 '기록 저장'을 누르면 여기에 쌓입니다." }),
+        h("button", { class: "btn primary", type: "button", text: "타이머 연습 하러 가기", onclick: function () { tab = "practice"; renderMain(); } })));
+      return;
+    }
+    var last = recs.slice(-12), maxv = Math.max.apply(null, last.map(function (r) { return r.total; }).concat([s.limit || 0, 1]));
+    var bars = h("div", { class: "bars", role: "img", "aria-label": "최근 연습 시간 막대 그래프" });
+    if (s.limit) bars.appendChild(h("span", { class: "lim", style: "bottom:" + (s.limit / maxv * 100 * 0.86).toFixed(1) + "%" }, h("b", { text: "제한 " + fmt(s.limit) })));
+    last.forEach(function (r) {
+      var dt = new Date(r.at);
+      bars.appendChild(h("div", { title: (dt.getMonth() + 1) + "/" + dt.getDate() + " " + String(dt.getHours()).padStart(2, "0") + ":" + String(dt.getMinutes()).padStart(2, "0") + " · " + fmt(r.total) },
+        h("span", { text: fmt(r.total) }),
+        h("i", { class: s.limit && r.total > s.limit ? "over" : null, style: "height:" + Math.max(2, r.total / maxv * 86).toFixed(1) + "%" })));
+    });
+    var best = recs.reduce(function (a, r) { return !a || Math.abs(r.total - s.limit) < Math.abs(a.total - s.limit) ? r : a; }, null);
+    stack.appendChild(h("section", { class: "box" },
+      h("h3", null, "최근 연습 시간", h("span", { text: recs.length + "번 연습" })), bars,
+      s.limit && best ? h("span", { class: "small muted", text: "제한 시간에 가장 가까웠던 연습: " + fmt(best.total) + " (" + (best.total - s.limit >= 0 ? "+" : "") + fmt(best.total - s.limit) + ")" }) : null));
+    var list = h("div", { class: "recs" });
+    recs.slice().reverse().forEach(function (r) {
+      var i = recs.indexOf(r), dt = new Date(r.at), diff = s.limit ? r.total - s.limit : null;
+      list.appendChild(h("div", { class: "rec" },
+        h("span", { text: (dt.getMonth() + 1) + "월 " + dt.getDate() + "일 " + String(dt.getHours()).padStart(2, "0") + ":" + String(dt.getMinutes()).padStart(2, "0") }),
+        h("span", { class: "mono", text: fmt(r.total) }),
+        diff == null ? h("span") : h("span", { class: "pill " + (diff > 0 ? "over" : diff >= -s.limit * 0.15 ? "ok" : "warn"), text: diff > 0 ? fmt(diff) + " 초과" : fmt(-diff) + " 남김" }),
+        h("button", { class: "x", type: "button", text: "×", title: "이 기록 지우기", "aria-label": "이 기록 지우기", onclick: function () { s.rehearsals.splice(i, 1); save(s); renderMain(); } })));
+    });
+    stack.appendChild(h("section", { class: "box" }, h("h3", null, "전체 기록"), list));
+  }
+
+  /* ---------- prompter ---------- */
+  var P = null;
+  function openPrompter(s) {
+    if (!s.sections.some(function (x) { return plain(x.text); })) { toast("대본이 비어 있습니다. 먼저 내용을 적어 주세요."); return; }
+    stopPractice(false);
+    var el = $("prompter");
+    el.textContent = "";
+    var size = 44;
+    try { size = Number(localStorage.getItem(LS_KEY + ".pf")) || (window.innerWidth < 700 ? 32 : 44); } catch (e) { size = window.innerWidth < 700 ? 32 : 44; }
+    P = { s: s, running: false, speed: 1, size: size, mirror: false, acc: 0, setTo: -1, last: 0, startAt: 0, elapsed: 0, raf: 0 };
+    var scroll = h("div", { class: "p-scroll", id: "p-scroll" });
+    var content = h("div", { class: "p-content", id: "p-content" });
+    scroll.appendChild(content);
+    var playBtn = h("button", { class: "btn spot", type: "button", id: "p-play" });
+    var speedT = h("span", { class: "mono", id: "p-speed" });
+    var timeT = h("span", { class: "mono", id: "p-time", text: "0:00" });
+    var mirrorBtn = h("button", { class: "btn", type: "button", "aria-pressed": "false", text: "거울 모드" });
+    var wsel = whoSelect(s, function () { fill(); });
+    function fill() {
+      content.textContent = "";
+      visibleParts(s).forEach(function (o) {
+        content.appendChild(h("div", { class: "p-sec", text: (o.i + 1) + ". " + (o.x.title || "파트") + (o.x.speaker ? " · " + o.x.speaker : "") }));
+        renderMarked(o.x.text, content);
+      });
+      scroll.scrollTop = 0; P.acc = 0;
+    }
+    function paint() {
+      el.style.setProperty("--pf", P.size + "px");
+      playBtn.textContent = P.running ? "❚❚ 멈춤" : "▶ 재생";
+      speedT.textContent = "속도 ×" + P.speed.toFixed(1);
+      mirrorBtn.setAttribute("aria-pressed", String(P.mirror));
+      content.classList.toggle("mirror", P.mirror);
+    }
+    P.paint = paint;
+    P.toggle = function () {
+      P.running = !P.running;
+      if (P.running) { P.last = performance.now(); P.acc = scroll.scrollTop; P.setTo = scroll.scrollTop; P.startAt = performance.now(); P.raf = requestAnimationFrame(step); }
+      else { P.elapsed += performance.now() - P.startAt; cancelAnimationFrame(P.raf); }
+      paint();
+    };
+    P.speedBy = function (d) { P.speed = Math.max(0.3, Math.min(3, Math.round((P.speed + d) * 10) / 10)); paint(); };
+    P.sizeBy = function (d) { P.size = Math.max(22, Math.min(96, P.size + d)); try { localStorage.setItem(LS_KEY + ".pf", String(P.size)); } catch (e) { /* ignore */ } paint(); };
+    P.mirrorToggle = function () { P.mirror = !P.mirror; paint(); };
+    function step(now) {
+      if (!P || !P.running) return;
+      var dt = Math.min(0.1, (now - P.last) / 1000); P.last = now;
+      if (Math.abs(scroll.scrollTop - P.setTo) > 3) P.acc = scroll.scrollTop;   // the reader scrolled by hand
+      var travel = Math.max(1, content.offsetHeight - scroll.clientHeight * 0.36 - scroll.clientHeight * 0.72);
+      var secs = Math.max(5, total(s) * (who ? visibleParts(s).reduce(function (a, o) { return a + est(o.x.text, s); }, 0) / Math.max(1, total(s)) : 1));
+      P.acc += travel / secs * P.speed * dt;
+      scroll.scrollTop = P.acc; P.setTo = scroll.scrollTop;
+      var ms = P.elapsed + (now - P.startAt);
+      timeT.textContent = fmtMs(ms);
+      if (scroll.scrollTop + scroll.clientHeight >= scroll.scrollHeight - 2) { P.toggle(); return; }
+      P.raf = requestAnimationFrame(step);
+    }
+    playBtn.addEventListener("click", function () { P.toggle(); });
+    mirrorBtn.addEventListener("click", function () { P.mirrorToggle(); });
+    var bar = h("div", { class: "p-bar" },
+      playBtn,
+      h("button", { class: "btn", type: "button", text: "느리게", onclick: function () { P.speedBy(-0.1); } }), speedT,
+      h("button", { class: "btn", type: "button", text: "빠르게", onclick: function () { P.speedBy(0.1); } }),
+      h("span", { class: "p-sep" }),
+      h("button", { class: "btn", type: "button", text: "가-", "aria-label": "글자 작게", onclick: function () { P.sizeBy(-4); } }),
+      h("button", { class: "btn", type: "button", text: "가+", "aria-label": "글자 크게", onclick: function () { P.sizeBy(4); } }),
+      mirrorBtn, wsel,
+      h("span", { class: "p-sep" }),
+      h("button", { class: "btn", type: "button", text: "처음으로", onclick: function () { scroll.scrollTop = 0; P.acc = 0; P.setTo = 0; P.elapsed = 0; P.startAt = performance.now(); timeT.textContent = "0:00"; } }),
+      timeT,
+      h("button", { class: "btn", type: "button", text: "전체 화면", onclick: function () { try { var r = el.requestFullscreen ? el.requestFullscreen() : null; if (r && r.catch) r.catch(function () { toast("전체 화면을 쓸 수 없는 화면입니다."); }); } catch (e) { toast("전체 화면을 쓸 수 없는 화면입니다."); } } }),
+      h("button", { class: "btn", type: "button", text: "닫기 (Esc)", onclick: closePrompter }));
+    el.appendChild(scroll);
+    el.appendChild(h("div", { class: "p-line", "aria-hidden": "true" }));
+    el.appendChild(bar);
+    el.hidden = false;
+    document.body.style.overflow = "hidden";
+    fill(); paint();
+    playBtn.focus();
+  }
+  function closePrompter() {
+    if (!P) return;
+    cancelAnimationFrame(P.raf);
+    P = null;
+    $("prompter").hidden = true;
+    $("prompter").textContent = "";
+    document.body.style.overflow = "";
+    try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {}); } catch (e) { /* ignore */ }
+  }
+
+  /* ---------- new / backup ---------- */
+  function openNew() {
+    var g = $("tpls"); g.textContent = "";
+    TEMPLATES.forEach(function (t) {
+      g.appendChild(h("button", { class: "tpl", type: "button", "aria-pressed": String(chosenTpl === t.id), onclick: function () { chosenTpl = t.id; Array.prototype.forEach.call(g.children, function (b, i) { b.setAttribute("aria-pressed", String(TEMPLATES[i].id === t.id)); }); } },
+        h("b", { text: t.name }), h("span", { text: t.desc }),
+        t.id === "example" ? null : h("small", { text: "제한 " + fmt(t.limit) + " · " + (t.secs.length) + "파트" })));
+    });
+    $("new-name").value = "";
+    openDlg("dlg-new");
+    $("new-name").focus();
+  }
+  function createFrom(tid, title) {
+    var s = fromTemplate(tid, title);
+    scripts.push(s);
+    tab = "script";
+    save(s, true);
+    setCur(s.id);
+    return s;
+  }
+  $("new").addEventListener("click", openNew);
+  $("new-go").addEventListener("click", function () { var t = $("new-name").value.trim(); closeDlg("dlg-new"); createFrom(chosenTpl, t); toast("대본을 만들었습니다."); });
+  $("new-name").addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); $("new-go").click(); } });
+  $("backup").addEventListener("click", function () { $("bk-err").textContent = ""; openDlg("dlg-backup"); });
+  $("bk-copy").addEventListener("click", function () { if (!scripts.length) { toast("복사할 대본이 없습니다."); return; } copyText(JSON.stringify({ scripts: scripts }, null, 2), "모든 대본을 JSON으로 복사했습니다."); });
+  $("bk-go").addEventListener("click", function () {
+    var err = $("bk-err"), raw = $("bk-in").value.trim(), data;
+    err.textContent = "";
+    if (!raw) { err.textContent = "가져올 JSON을 붙여넣어 주세요."; return; }
+    try { data = JSON.parse(raw); } catch (e) { err.textContent = "JSON 형식이 올바르지 않습니다. 복사한 내용 전체를 붙여넣었는지 확인해 주세요."; return; }
+    var rows = Array.isArray(data) ? data : data && Array.isArray(data.scripts) ? data.scripts : null;
+    if (!rows || !rows.length) { err.textContent = "대본 목록을 찾지 못했습니다."; return; }
+    var n = 0;
+    rows.slice(0, 300).forEach(function (r) {
+      if (!r || typeof r !== "object" || !Array.isArray(r.sections)) return;
+      var id = /^[A-Za-z0-9_-]{1,60}$/.test(String(r.id || "")) ? String(r.id) : uid("s");
+      var s = normalize(Object.assign({}, r, { id: id }));
+      var i = scripts.findIndex(function (x) { return x.id === id; });
+      if (i >= 0) scripts[i] = s; else scripts.push(s);
+      save(s, true); n++;
+    });
+    if (!n) { err.textContent = "가져올 수 있는 대본이 없었습니다."; return; }
+    $("bk-in").value = ""; closeDlg("dlg-backup"); renderAll(); toast(n + "개 대본을 가져왔습니다.");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-close]"), function (b) { b.addEventListener("click", function () { closeDlg(b.dataset.close); }); });
+  $("q").addEventListener("input", function (e) { query = e.target.value; renderList(); });
+
+  /* ---------- keyboard ---------- */
+  document.addEventListener("keydown", function (e) {
+    if (P) {
+      if (e.key === "Escape") { e.preventDefault(); closePrompter(); }
+      else if (e.key === " " && !isTyping(e.target)) { e.preventDefault(); P.toggle(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); P.speedBy(0.1); }
+      else if (e.key === "ArrowDown") { e.preventDefault(); P.speedBy(-0.1); }
+      else if (e.key === "+" || e.key === "=") { P.sizeBy(4); }
+      else if (e.key === "-") { P.sizeBy(-4); }
+      else if (e.key === "m" || e.key === "M") { P.mirrorToggle(); }
+      return;
+    }
+    if (document.querySelector("dialog[open]") || isTyping(e.target) || e.metaKey || e.ctrlKey || e.altKey) return;
+    var s = cur(); if (!s) return;
+    if (tab === "practice" && prac) {
+      if (e.key === " ") { e.preventDefault(); pracToggle(); if (renderPractice.tick) renderPractice.tick(); }
+      else if (e.key === "ArrowRight" || e.key === "Enter") { e.preventDefault(); pracNext(s); if (renderPractice.tick) renderPractice.tick(); }
+    } else if (tab === "cards") {
+      var n = visibleParts(s).length;
+      if (e.key === "ArrowRight" && (cardIdx[s.id] || 0) < n - 1) { hush(); cardIdx[s.id] = (cardIdx[s.id] || 0) + 1; renderMain(); }
+      else if (e.key === "ArrowLeft" && (cardIdx[s.id] || 0) > 0) { hush(); cardIdx[s.id]--; renderMain(); }
+    }
+  });
+
+  /* ---------- boot ---------- */
+  renderAll();
+  function useLocal(msg) {
+    store = localStore();
+    if (msg) setNote(msg);
+    store.start();
+  }
+  if (window.claude && typeof window.claude.use === "function") {
+    window.claude.use("db").then(function (db) {
+      if (!db) { useLocal("지금은 저장소에 연결되지 않아 이 브라우저에만 저장됩니다."); return; }
+      store = dbStore(db);
+      store.start();
+    }, function () { useLocal("지금은 저장소에 연결되지 않아 이 브라우저에만 저장됩니다."); });
+  } else {
+    useLocal("");
+  }
+})();
+</script>
+</body>
+</html>
