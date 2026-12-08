@@ -304,6 +304,7 @@ dialog::backdrop { background: rgba(10, 14, 24, .58); }
     <nav class="list" id="list"></nav>
     <div class="side-foot">
       <button class="btn small ghost" id="backup" type="button">백업 · 가져오기</button>
+      <button class="btn small ghost" id="ghbtn" type="button">깃허브 연결</button>
     </div>
   </aside>
   <main class="main" id="main" aria-live="polite"></main>
@@ -319,6 +320,44 @@ dialog::backdrop { background: rgba(10, 14, 24, .58); }
     <div class="dlg-foot">
       <button class="btn" type="button" data-close="dlg-new">취소</button>
       <button class="btn primary" type="button" id="new-go">만들기</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlg-gh" aria-labelledby="gh-title">
+  <div class="dlg">
+    <h2 id="gh-title">깃허브 연결</h2>
+    <div id="gh-off">
+      <p class="small muted" style="margin:0 0 10px">비공개(private) 저장소에 대본을 저장해 두면 폰·노트북 어디서 열어도 같은 대본이 보입니다.</p>
+      <label class="small" for="gh-repo" style="font-weight:700">저장소 (아이디/이름)</label>
+      <input class="field" id="gh-repo" placeholder="myid/script-data" autocomplete="off" spellcheck="false">
+      <label class="small" for="gh-token" style="font-weight:700">토큰 (fine-grained, Contents 읽기/쓰기)</label>
+      <input class="field" id="gh-token" type="password" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
+      <details style="margin:10px 0">
+        <summary class="small" style="cursor:pointer;font-weight:700">세부 설정 · 토큰 만드는 법</summary>
+        <label class="small" for="gh-path" style="font-weight:700">파일 이름</label>
+        <input class="field" id="gh-path" placeholder="scripts.json" autocomplete="off" spellcheck="false">
+        <label class="small" for="gh-branch" style="font-weight:700">브랜치</label>
+        <input class="field" id="gh-branch" placeholder="main" autocomplete="off" spellcheck="false">
+        <ol class="small muted" style="padding-left:18px;line-height:1.7">
+          <li>깃허브에서 <b>private</b> 저장소를 하나 만듭니다. README를 넣어 main 브랜치를 만들어 두세요.</li>
+          <li>github.com/settings/personal-access-tokens/new 로 갑니다.</li>
+          <li>Repository access는 "Only select repositories"로 그 저장소 하나만 고릅니다.</li>
+          <li>Permissions → <b>Repository permissions</b> → <b>Contents</b>를 <b>Read and write</b>로 바꿉니다.</li>
+          <li>Generate token을 누르고 나오는 github_pat_... 을 복사해 위에 붙여넣습니다.</li>
+        </ol>
+      </details>
+      <p class="small muted" style="margin:0">토큰은 이 기기의 브라우저에만 저장됩니다. 공용 컴퓨터에서는 쓰지 말고, 다 쓰면 연결을 끊으세요.</p>
+    </div>
+    <div id="gh-on" hidden>
+      <p class="small" style="margin:0 0 6px">연결됨 · <b id="gh-name"></b></p>
+      <p class="small muted" style="margin:0">대본을 고치면 자동으로 올라가고, 다른 기기의 변경은 25초마다 내려옵니다.</p>
+    </div>
+    <p class="err" id="gh-err" role="alert"></p>
+    <div class="dlg-foot">
+      <button class="btn" type="button" data-close="dlg-gh">닫기</button>
+      <button class="btn" type="button" id="gh-off-btn" hidden>연결 끊기</button>
+      <button class="btn primary" type="button" id="gh-go">연결</button>
     </div>
   </div>
 </dialog>
@@ -626,6 +665,142 @@ dialog::backdrop { background: rgba(10, 14, 24, .58); }
       remove: function (id) { return col.doc(id).delete(); }
     };
   }
+
+  /* ---------- github store ---------- */
+  var GH_KEY = LS_KEY + ".gh";
+  function ghCfg() {
+    try { var c = JSON.parse(localStorage.getItem(GH_KEY) || "null"); return (c && c.repo && c.token) ? c : null; }
+    catch (e) { return null; }
+  }
+  function ghSet(c) { try { c ? localStorage.setItem(GH_KEY, JSON.stringify(c)) : localStorage.removeItem(GH_KEY); } catch (e) { /* ignore */ } }
+  function b64enc(str) {
+    var b = new TextEncoder().encode(str), out = "";
+    for (var i = 0; i < b.length; i += 0x8000) out += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+    return btoa(out);
+  }
+  function b64dec(t) {
+    var bin = atob(String(t).replace(/\s/g, "")), a = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(a);
+  }
+  function ghErr(r, body) {
+    var m = (body && body.message) || "";
+    if (r.status === 401) return "깃허브 토큰이 올바르지 않습니다. 토큰을 다시 확인해 주세요.";
+    if (r.status === 403) return "접근이 거부되었습니다. 토큰에 Contents 읽기/쓰기 권한이 있는지 확인하세요." + (m ? " [" + m + "]" : "");
+    if (r.status === 404) return "저장소나 브랜치를 찾지 못했습니다. 주소(아이디/저장소)와 브랜치 이름을 확인하세요.";
+    if (r.status === 409 || r.status === 422) return "다른 기기가 먼저 저장했습니다. 합쳐서 다시 저장합니다.";
+    return "깃허브 오류 (" + r.status + ")" + (m ? " [" + m + "]" : "");
+  }
+  function ghFetch(url, opt) {
+    opt = opt || {};
+    opt.headers = Object.assign({
+      "Authorization": "Bearer " + ghFetch.token,
+      "Accept": "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28"
+    }, opt.headers || {});
+    opt.cache = "no-store";
+    return fetch(url, opt).then(function (r) {
+      if (r.ok) return r.status === 204 ? null : r.json();
+      return r.json().catch(function () { return null; }).then(function (b) {
+        var e = new Error(ghErr(r, b)); e.status = r.status; throw e;
+      });
+    });
+  }
+  function ghStore(cfg, seed) {
+    ghFetch.token = cfg.token;
+    var base = "https://api.github.com/repos/" + cfg.repo + "/contents/" + cfg.path;
+    var ref = "?ref=" + encodeURIComponent(cfg.branch);
+    var sha = null, mine = {}, waits = {}, busy = false, tries = 0, timer = null, poll = null;
+
+    function settle(ids, err) {
+      ids.forEach(function (id) {
+        var w = waits[id]; delete waits[id];
+        if (w) w.forEach(function (f) { err ? f.rej(err) : f.res(); });
+      });
+    }
+    function pull() {
+      return ghFetch(base + ref + "&_=" + Date.now()).then(function (j) {
+        sha = j.sha;
+        var d = [];
+        try { d = JSON.parse(b64dec(j.content || "")); } catch (e) { d = []; }
+        if (!Array.isArray(d)) d = (d && d.scripts) || [];
+        return d;
+      }, function (e) {
+        if (e.status === 404) { sha = null; return []; }
+        throw e;
+      });
+    }
+    function merged(remote) {
+      var by = {};
+      remote.forEach(function (x) { if (x && x.id) by[x.id] = x; });
+      Object.keys(mine).forEach(function (id) { mine[id] === null ? delete by[id] : by[id] = mine[id]; });
+      return Object.keys(by).map(function (k) { return by[k]; });
+    }
+    function sync(force) {
+      if (busy) return;
+      var ids = Object.keys(mine);
+      if (!ids.length && !force) return;
+      busy = true;
+      pull().then(function (remote) {
+        var list = merged(remote);
+        if (!ids.length) { busy = false; tries = 0; setNote(""); onData(list); return; }
+        var body = { message: "대본 저장 " + new Date().toISOString(), content: b64enc(JSON.stringify(list, null, 1)), branch: cfg.branch };
+        if (sha) body.sha = sha;
+        return ghFetch(base, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+          .then(function (j) {
+            sha = (j && j.content && j.content.sha) || null;
+            ids.forEach(function (id) { delete mine[id]; });
+            busy = false; tries = 0; setNote("");
+            settle(ids);
+            onData(list);
+            if (Object.keys(mine).length) sync();
+          });
+      }).catch(function (e) {
+        busy = false; tries++;
+        if (tries < 5 && (e.status === 409 || e.status === 422 || !e.status)) {
+          setNote("저장을 다시 시도하는 중입니다…");
+          setTimeout(function () { sync(true); }, 900 * tries);
+        } else {
+          setNote(e.message || "깃허브에 저장하지 못했습니다.");
+          settle(Object.keys(mine), e);
+          Object.keys(mine).forEach(function (id) { delete mine[id]; });
+        }
+      });
+    }
+    function queue() { clearTimeout(timer); timer = setTimeout(function () { sync(); }, 600); }
+
+    return {
+      gh: true,
+      start: function () {
+        setNote("깃허브에서 불러오는 중…");
+        pull().then(function (remote) {
+          setNote("");
+          if (!remote.length && seed && seed.length) {
+            seed.forEach(function (x) { mine[x.id] = x; });
+            onData(seed);
+            sync(true);
+          } else onData(remote);
+          poll = setInterval(function () { if (!busy && !Object.keys(mine).length) sync(true); }, 25000);
+          document.addEventListener("visibilitychange", function () {
+            if (!document.hidden && !busy && !Object.keys(mine).length) sync(true);
+          });
+        }, function (e) {
+          setNote(e.message + " 연결을 끊고 이 기기에만 저장하려면 '깃허브 연결'을 열어 주세요.");
+          onData(seed || []);
+        });
+      },
+      save: function (id, data) {
+        mine[id] = data; queue();
+        return new Promise(function (res, rej) { (waits[id] = waits[id] || []).push({ res: res, rej: rej }); });
+      },
+      remove: function (id) {
+        mine[id] = null; queue();
+        return new Promise(function (res, rej) { (waits[id] = waits[id] || []).push({ res: res, rej: rej }); });
+      },
+      stop: function () { clearInterval(poll); clearTimeout(timer); }
+    };
+  }
+
   var noteMsg = "";
   function setNote(m) { noteMsg = m || ""; var n = document.querySelector(".main > .note"); if (n) { n.textContent = noteMsg; n.hidden = !noteMsg; } }
 
@@ -1360,6 +1535,65 @@ dialog::backdrop { background: rgba(10, 14, 24, .58); }
     }
   });
 
+
+  /* ---------- github ui ---------- */
+  (function () {
+    var dlg = $("dlg-gh");
+    function paintGh() {
+      var c = ghCfg();
+      $("gh-off").hidden = !!c;
+      $("gh-on").hidden = !c;
+      $("gh-go").hidden = !!c;
+      $("gh-off-btn").hidden = !c;
+      $("gh-err").textContent = "";
+      $("ghbtn").textContent = c ? "깃허브 연결됨" : "깃허브 연결";
+      if (c) {
+        $("gh-name").textContent = c.repo + " / " + c.path;
+      } else {
+        try { $("gh-repo").value = localStorage.getItem(GH_KEY + ".repo") || ""; } catch (e) { /* ignore */ }
+        if (!$("gh-path").value) $("gh-path").value = "scripts.json";
+        if (!$("gh-branch").value) $("gh-branch").value = "main";
+      }
+    }
+    $("ghbtn").addEventListener("click", function () { paintGh(); openDlg("dlg-gh"); });
+    $("gh-go").addEventListener("click", function () {
+      var repo = $("gh-repo").value.trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\.git$/i, "").replace(/\/+$/, "");
+      var token = $("gh-token").value.trim();
+      var path = ($("gh-path").value.trim() || "scripts.json").replace(/^\/+/, "");
+      var branch = $("gh-branch").value.trim() || "main";
+      var err = $("gh-err");
+      err.textContent = "";
+      if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) { err.textContent = "저장소는 아이디/저장소이름 형식으로 적어 주세요."; return; }
+      if (!token) { err.textContent = "토큰을 붙여넣어 주세요."; return; }
+      err.textContent = "확인하는 중…";
+      ghFetch.token = token;
+      ghFetch("https://api.github.com/repos/" + repo + "/contents/" + path + "?ref=" + encodeURIComponent(branch))
+        .then(function () { return true; }, function (e) { if (e.status === 404) return false; throw e; })
+        .then(function () {
+          var c = { repo: repo, token: token, path: path, branch: branch };
+          ghSet(c);
+          try { localStorage.setItem(GH_KEY + ".repo", repo); } catch (e2) { /* ignore */ }
+          try { if (store && store.stop) store.stop(); } catch (e3) { /* ignore */ }
+          loaded = false;
+          store = ghStore(c, clone(scripts));
+          store.start();
+          $("gh-token").value = "";
+          paintGh();
+          closeDlg("dlg-gh");
+          toast("깃허브에 연결했습니다.");
+        }, function (e) { err.textContent = e.message || "연결하지 못했습니다."; });
+    });
+    $("gh-off-btn").addEventListener("click", function () {
+      ghSet(null);
+      try { if (store && store.stop) store.stop(); } catch (e) { /* ignore */ }
+      paintGh();
+      closeDlg("dlg-gh");
+      toast("연결을 끊었습니다. 새로 고치면 이 기기에만 저장됩니다.");
+    });
+    window.paintGh = paintGh;
+    paintGh();
+  })();
+
   /* ---------- boot ---------- */
   renderAll();
   function useLocal(msg) {
@@ -1367,7 +1601,13 @@ dialog::backdrop { background: rgba(10, 14, 24, .58); }
     if (msg) setNote(msg);
     store.start();
   }
-  if (window.claude && typeof window.claude.use === "function") {
+  var _gh = ghCfg();
+  if (_gh) {
+    var _seed = [];
+    try { _seed = JSON.parse(localStorage.getItem(LS_KEY) || "[]") || []; } catch (e) { _seed = []; }
+    store = ghStore(_gh, _seed);
+    store.start();
+  } else if (window.claude && typeof window.claude.use === "function") {
     window.claude.use("db").then(function (db) {
       if (!db) { useLocal("지금은 저장소에 연결되지 않아 이 브라우저에만 저장됩니다."); return; }
       store = dbStore(db);
