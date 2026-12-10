@@ -307,7 +307,7 @@
    {
     "id": "pmxhigjn7hl6s8",
     "title": "Body 1",
-    "speaker": "",
+    "speaker": "황진우",
     "text": "Many corrosion inhibitors work well, but they are often toxic and expensive. So researchers are looking for eco-friendly alternatives.",
     "note": "",
     "hint": "Your first main point, with an example or evidence."
@@ -315,7 +315,7 @@
    {
     "id": "pmxhigjn7hyfae",
     "title": "Body 2",
-    "speaker": "",
+    "speaker": "황진우",
     "text": "In this study, the authors extracted pectin from sunflower heads, a waste product of oil production, and made three types with different molecular weights.",
     "note": "",
     "hint": "Your second main point. Use a linking phrase like 'Another reason is…'."
@@ -382,8 +382,8 @@
   ],
   "rehearsals": [],
   "example": false,
-  "rev": "mumw7sjm",
+  "rev": "xv4yd79c",
   "createdAt": 1796904357235,
-  "updatedAt": 1796904494255
+  "updatedAt": 1796904496895
  }
 ]
