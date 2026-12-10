@@ -321,20 +321,20 @@
     "hint": "Your second main point. Use a linking phrase like 'Another reason is…'."
    },
    {
-    "id": "pmxhigjn7ig4tq",
-    "title": "Closing",
-    "speaker": "",
-    "text": "",
-    "note": "",
-    "hint": "Sum up in one sentence and thank the audience."
-   },
-   {
     "id": "pmxhii90r8twjh",
     "title": "Body 3",
     "speaker": "",
     "text": "",
     "note": "",
     "hint": ""
+   },
+   {
+    "id": "pmxhigjn7ig4tq",
+    "title": "Closing",
+    "speaker": "",
+    "text": "",
+    "note": "",
+    "hint": "Sum up in one sentence and thank the audience."
    }
   ],
   "qa": [],
@@ -374,8 +374,8 @@
   ],
   "rehearsals": [],
   "example": false,
-  "rev": "40e1frrh",
+  "rev": "31axap91",
   "createdAt": 1796904357235,
-  "updatedAt": 1796904442344
+  "updatedAt": 1796904443814
  }
 ]
