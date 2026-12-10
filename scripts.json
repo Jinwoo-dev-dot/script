@@ -282,5 +282,90 @@
   "rev": "dptws5mp",
   "createdAt": 1795284593770,
   "updatedAt": 1795390790839
+ },
+ {
+  "id": "smxhigjn79ggnd",
+  "title": "영어 발표 대본",
+  "kind": "영어 발표",
+  "subject": "",
+  "date": "",
+  "limit": 180,
+  "lang": "en",
+  "pace": 1,
+  "speakers": [],
+  "sections": [
+   {
+    "id": "pmxhigjn79e4ym",
+    "title": "Opening",
+    "speaker": "",
+    "text": "",
+    "note": "",
+    "hint": "Greet the audience and introduce your topic. Start with a question or a surprising fact."
+   },
+   {
+    "id": "pmxhigjn7hl6s8",
+    "title": "Body 1",
+    "speaker": "",
+    "text": "",
+    "note": "",
+    "hint": "Your first main point, with an example or evidence."
+   },
+   {
+    "id": "pmxhigjn7hyfae",
+    "title": "Body 2",
+    "speaker": "",
+    "text": "",
+    "note": "",
+    "hint": "Your second main point. Use a linking phrase like 'Another reason is…'."
+   },
+   {
+    "id": "pmxhigjn7ig4tq",
+    "title": "Closing",
+    "speaker": "",
+    "text": "",
+    "note": "",
+    "hint": "Sum up in one sentence and thank the audience."
+   }
+  ],
+  "qa": [],
+  "checklist": [
+   {
+    "text": "대본 최종본 저장",
+    "done": false
+   },
+   {
+    "text": "발표 자료(PPT) 최종본을 USB와 클라우드에 저장",
+    "done": false
+   },
+   {
+    "text": "제한 시간 안에 끝나는지 리허설 2번",
+    "done": false
+   },
+   {
+    "text": "출처 슬라이드 넣기",
+    "done": false
+   },
+   {
+    "text": "예상 질문 답변 준비",
+    "done": false
+   },
+   {
+    "text": "준비물·복장 확인",
+    "done": false
+   },
+   {
+    "text": "어려운 단어 발음 확인",
+    "done": false
+   },
+   {
+    "text": "대본 없이 첫 문장 외우기",
+    "done": false
+   }
+  ],
+  "rehearsals": [],
+  "example": false,
+  "rev": "ki6mwmw8",
+  "createdAt": 1796904357235,
+  "updatedAt": 1796904357235
  }
 ]
