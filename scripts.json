@@ -292,7 +292,9 @@
   "limit": 90,
   "lang": "en",
   "pace": 1,
-  "speakers": [],
+  "speakers": [
+   "황진우"
+  ],
   "sections": [
    {
     "id": "pmxhigjn79e4ym",
@@ -364,8 +366,8 @@
   ],
   "rehearsals": [],
   "example": false,
-  "rev": "73p0ykjg",
+  "rev": "w0fyut23",
   "createdAt": 1796904357235,
-  "updatedAt": 1796904368088
+  "updatedAt": 1796904375923
  }
 ]
