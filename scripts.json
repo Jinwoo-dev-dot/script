@@ -332,7 +332,7 @@
     "id": "pmxhigjn7ig4tq",
     "title": "Closing",
     "speaker": "",
-    "text": "Electrochemical tests showed that pectin forms a protective film on the steel surface and slows both corrosion reactions. Microscope images confirmed it: the surface was much smoother with pectin.\n",
+    "text": "\n",
     "note": "",
     "hint": "Sum up in one sentence and thank the audience."
    },
@@ -340,7 +340,7 @@
     "id": "pmxhiivm5loy5h",
     "title": "Body 4",
     "speaker": "",
-    "text": "",
+    "text": "Electrochemical tests showed that pectin forms a protective film on the steel surface and slows both corrosion reactions. Microscope images confirmed it: the surface was much smoother with pectin.",
     "note": "",
     "hint": ""
    }
@@ -382,8 +382,8 @@
   ],
   "rehearsals": [],
   "example": false,
-  "rev": "k163apmj",
+  "rev": "dzmyjq28",
   "createdAt": 1796904357235,
-  "updatedAt": 1796904469441
+  "updatedAt": 1796904472592
  }
 ]
