@@ -289,7 +289,7 @@
   "kind": "영어 발표",
   "subject": "",
   "date": "",
-  "limit": 60,
+  "limit": 90,
   "lang": "en",
   "pace": 1,
   "speakers": [],
@@ -364,8 +364,8 @@
   ],
   "rehearsals": [],
   "example": false,
-  "rev": "27mp6c4o",
+  "rev": "dmpog4n8",
   "createdAt": 1796904357235,
-  "updatedAt": 1796904359214
+  "updatedAt": 1796904360843
  }
 ]
