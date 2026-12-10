@@ -288,7 +288,7 @@
   "title": "영어 발표 대본",
   "kind": "영어 발표",
   "subject": "영어",
-  "date": "",
+  "date": "2026-12-11",
   "limit": 90,
   "lang": "en",
   "pace": 1,
@@ -364,8 +364,8 @@
   ],
   "rehearsals": [],
   "example": false,
-  "rev": "8bmpkans",
+  "rev": "73p0ykjg",
   "createdAt": 1796904357235,
-  "updatedAt": 1796904365140
+  "updatedAt": 1796904368088
  }
 ]
