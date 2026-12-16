@@ -396,16 +396,15 @@
   "lang": "ko",
   "pace": 1,
   "speakers": [
-   "모둠원 1",
-   "모둠원 2",
-   "모둠원 3",
-   "모둠원 4"
+   "황진우",
+   "양유나",
+   "이현욱"
   ],
   "sections": [
    {
     "id": "pmxpqnpxe0rskp",
     "title": "도입",
-    "speaker": "모둠원 1",
+    "speaker": "",
     "text": "",
     "note": "",
     "hint": "주제와 모둠원을 소개하고 발표 순서를 안내합니다."
@@ -413,7 +412,7 @@
    {
     "id": "pmxpqnpxeittjq",
     "title": "조사 내용",
-    "speaker": "모둠원 2",
+    "speaker": "",
     "text": "",
     "note": "",
     "hint": "조사한 사실과 자료를 정리해서 전달합니다."
@@ -421,7 +420,7 @@
    {
     "id": "pmxpqnpxe3l2ez",
     "title": "분석",
-    "speaker": "모둠원 3",
+    "speaker": "",
     "text": "",
     "note": "",
     "hint": "자료에서 알 수 있는 점, 원인과 결과를 설명합니다."
@@ -429,7 +428,7 @@
    {
     "id": "pmxpqnpxedmuzj",
     "title": "정리 · 결론",
-    "speaker": "모둠원 4",
+    "speaker": "",
     "text": "",
     "note": "",
     "hint": "핵심 요약과 제안, 질문 받기 안내."
@@ -472,8 +471,8 @@
   ],
   "rehearsals": [],
   "example": false,
-  "rev": "etinhuwg",
+  "rev": "vyphgxet",
   "createdAt": 1797401858306,
-  "updatedAt": 1797401873216
+  "updatedAt": 1797401887048
  }
 ]
