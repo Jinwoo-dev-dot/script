@@ -405,7 +405,7 @@
     "id": "pmxpqnpxe0rskp",
     "title": "인사",
     "speaker": "황진우",
-    "text": "안녕하세요!\n저희는 황진우, ",
+    "text": "안녕하세요!\n저희는 황진우, 양유나, 이현욱입니다.\n",
     "note": "",
     "hint": "주제와 모둠원을 소개하고 발표 순서를 안내합니다."
    },
@@ -471,8 +471,8 @@
   ],
   "rehearsals": [],
   "example": false,
-  "rev": "mudqvhzd",
+  "rev": "5boi6g14",
   "createdAt": 1797401858306,
-  "updatedAt": 1797401951073
+  "updatedAt": 1797401955578
  }
 ]
