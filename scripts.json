@@ -391,7 +391,7 @@
   "title": "모둠 발표 대본",
   "kind": "모둠 발표",
   "subject": "연구 발표",
-  "date": "",
+  "date": "2026-12-18",
   "limit": 480,
   "lang": "ko",
   "pace": 1,
@@ -472,8 +472,8 @@
   ],
   "rehearsals": [],
   "example": false,
-  "rev": "ntsan57n",
+  "rev": "3gev5j2m",
   "createdAt": 1797401858306,
-  "updatedAt": 1797401866558
+  "updatedAt": 1797401870997
  }
 ]
