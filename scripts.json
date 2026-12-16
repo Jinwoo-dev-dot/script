@@ -390,7 +390,7 @@
   "id": "smxpqnpxes28zv",
   "title": "모둠 발표 대본",
   "kind": "모둠 발표",
-  "subject": "",
+  "subject": "연구 발표",
   "date": "",
   "limit": 480,
   "lang": "ko",
@@ -472,8 +472,8 @@
   ],
   "rehearsals": [],
   "example": false,
-  "rev": "d3n2stjk",
+  "rev": "ntsan57n",
   "createdAt": 1797401858306,
-  "updatedAt": 1797401858307
+  "updatedAt": 1797401866558
  }
 ]
