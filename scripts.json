@@ -392,7 +392,7 @@
   "kind": "모둠 발표",
   "subject": "연구 발표",
   "date": "2026-12-18",
-  "limit": 480,
+  "limit": 420,
   "lang": "ko",
   "pace": 1,
   "speakers": [
@@ -472,8 +472,8 @@
   ],
   "rehearsals": [],
   "example": false,
-  "rev": "3gev5j2m",
+  "rev": "etinhuwg",
   "createdAt": 1797401858306,
-  "updatedAt": 1797401870997
+  "updatedAt": 1797401873216
  }
 ]
