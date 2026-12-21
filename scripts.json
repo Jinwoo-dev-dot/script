@@ -628,10 +628,38 @@
     "done": false
    }
   ],
-  "rehearsals": [],
+  "rehearsals": [
+   {
+    "at": 1797861831226,
+    "total": 189,
+    "limit": 480,
+    "parts": [
+     {
+      "title": "도입",
+      "sec": 33
+     },
+     {
+      "title": "본문 1",
+      "sec": 60
+     },
+     {
+      "title": "본문 2",
+      "sec": 60
+     },
+     {
+      "title": "결론",
+      "sec": 0
+     },
+     {
+      "title": "마무리",
+      "sec": 35
+     }
+    ]
+   }
+  ],
   "example": false,
-  "rev": "lu9dr0xm",
+  "rev": "muawda2n",
   "createdAt": 1797860621115,
-  "updatedAt": 1797861337358
+  "updatedAt": 1797861831226
  }
 ]
