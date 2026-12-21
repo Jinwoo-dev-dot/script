@@ -542,7 +542,7 @@
  {
   "id": "smxxbslkrdke5g",
   "title": "창욱쌤 발표",
-  "kind": "모둠 발표",
+  "kind": "발표",
   "subject": "",
   "date": "",
   "limit": 480,
@@ -625,8 +625,8 @@
   ],
   "rehearsals": [],
   "example": false,
-  "rev": "t7c8nq9a",
+  "rev": "vfdhb9zp",
   "createdAt": 1797860621115,
-  "updatedAt": 1797860621115
+  "updatedAt": 1797860623494
  }
 ]
