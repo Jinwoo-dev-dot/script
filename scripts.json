@@ -538,5 +538,95 @@
   "rev": "xbot857u",
   "createdAt": 1797401858306,
   "updatedAt": 1797403091049
+ },
+ {
+  "id": "smxxbslkrdke5g",
+  "title": "창욱쌤 발표",
+  "kind": "모둠 발표",
+  "subject": "",
+  "date": "",
+  "limit": 480,
+  "lang": "ko",
+  "pace": 1,
+  "speakers": [
+   "모둠원 1",
+   "모둠원 2",
+   "모둠원 3",
+   "모둠원 4"
+  ],
+  "sections": [
+   {
+    "id": "pmxxbslkr16tbz",
+    "title": "도입",
+    "speaker": "모둠원 1",
+    "text": "",
+    "note": "",
+    "hint": "주제와 모둠원을 소개하고 발표 순서를 안내합니다."
+   },
+   {
+    "id": "pmxxbslkrf93s3",
+    "title": "조사 내용",
+    "speaker": "모둠원 2",
+    "text": "",
+    "note": "",
+    "hint": "조사한 사실과 자료를 정리해서 전달합니다."
+   },
+   {
+    "id": "pmxxbslkrcok6q",
+    "title": "분석",
+    "speaker": "모둠원 3",
+    "text": "",
+    "note": "",
+    "hint": "자료에서 알 수 있는 점, 원인과 결과를 설명합니다."
+   },
+   {
+    "id": "pmxxbslkr0hjdn",
+    "title": "정리 · 결론",
+    "speaker": "모둠원 4",
+    "text": "",
+    "note": "",
+    "hint": "핵심 요약과 제안, 질문 받기 안내."
+   }
+  ],
+  "qa": [],
+  "checklist": [
+   {
+    "text": "대본 최종본 저장",
+    "done": false
+   },
+   {
+    "text": "발표 자료(PPT) 최종본을 USB와 클라우드에 저장",
+    "done": false
+   },
+   {
+    "text": "제한 시간 안에 끝나는지 리허설 2번",
+    "done": false
+   },
+   {
+    "text": "출처 슬라이드 넣기",
+    "done": false
+   },
+   {
+    "text": "예상 질문 답변 준비",
+    "done": false
+   },
+   {
+    "text": "준비물·복장 확인",
+    "done": false
+   },
+   {
+    "text": "파트 넘길 때 할 말 정하기",
+    "done": false
+   },
+   {
+    "text": "전체 리허설 함께 1번",
+    "done": false
+   }
+  ],
+  "rehearsals": [],
+  "example": false,
+  "rev": "t7c8nq9a",
+  "createdAt": 1797860621115,
+  "updatedAt": 1797860621115
  }
 ]
